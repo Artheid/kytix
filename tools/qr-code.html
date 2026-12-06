@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR &amp; Barcode Suite — OmniKit | Artheid Studio</title>
+  <meta name="description" content="Generate custom PNG QR codes in real time or scan QR codes locally via camera and image upload." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('omnikit-theme');
+        if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-[#f8fafd] font-sans text-[#1f1f1f] antialiased transition-colors duration-200 dark:bg-[#131314] dark:text-[#e3e3e3]">
+
+  <header class="sticky top-0 z-40 border-b border-[#e0e3e7] bg-[#f8fafd]/90 backdrop-blur-md dark:border-[#333537] dark:bg-[#131314]/90">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <a href="../index.html" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#e3e3e3]">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#d3e3fd] text-sm text-[#0b57d0] dark:bg-[#004a77] dark:text-[#a8c7fa]">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+        </span>
+        <span>OmniKit</span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://support.artheid.workers.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-[#444746] transition-colors hover:bg-[#e8edf5] hover:text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#c4c7c5] dark:hover:bg-[#1e1f20] dark:hover:text-[#e3e3e3]"
+        >
+          <i class="fa-regular fa-circle-question text-sm" aria-hidden="true"></i>
+          <span>Support</span>
+        </a>
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Toggle theme"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e0e3e7] bg-white text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+        >
+          <i id="theme-icon" class="fa-solid fa-moon text-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#444746] dark:text-[#c4c7c5]">
+      <a href="../index.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Home</a>
+      <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+      <a href="../index.html#tools-hub" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Tools</a>
+      <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+      <span class="font-medium text-[#1f1f1f] dark:text-[#e3e3e3]">QR &amp; Barcode Suite</span>
+    </nav>
+
+    <div class="mt-5 flex flex-col justify-between gap-4 border-b border-[#e0e3e7] pb-6 sm:flex-row sm:items-end dark:border-[#333537]">
+      <div>
+        <h1 class="font-display text-2xl font-semibold tracking-tight text-[#1f1f1f] sm:text-3xl dark:text-[#e3e3e3]">
+          QR &amp; Barcode Suite
+        </h1>
+        <p class="mt-1.5 text-sm text-[#444746] dark:text-[#c4c7c5]">
+          Generate crisp PNG QR codes in real time or decode QR codes locally from camera or image files.
+        </p>
+      </div>
+      <div class="inline-flex rounded-full border border-[#e0e3e7] bg-white p-1 dark:border-[#333537] dark:bg-[#1e1f20]" role="tablist">
+        <button id="tab-gen-btn" type="button" role="tab" aria-selected="true" class="rounded-full bg-[#d3e3fd] px-4 py-1.5 text-xs font-medium text-[#041e49] transition-all whitespace-nowrap dark:bg-[#004a77] dark:text-[#c2e7ff]">
+          <i class="fa-solid fa-qrcode mr-1.5" aria-hidden="true"></i>Generator
+        </button>
+        <button id="tab-scan-btn" type="button" role="tab" aria-selected="false" class="rounded-full px-4 py-1.5 text-xs font-medium text-[#444746] transition-all hover:bg-[#edf2fa] whitespace-nowrap dark:text-[#c4c7c5] dark:hover:bg-[#28292a]">
+          <i class="fa-solid fa-camera mr-1.5" aria-hidden="true"></i>Scanner
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: GENERATOR -->
+    <section id="panel-generator" class="mt-8 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+      <div class="rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all hover:border-[#c4c7c5] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746]">
+        <div class="space-y-5">
+          <div>
+            <label for="qr-text-input" class="block text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+              URL or Text Content
+            </label>
+            <textarea
+              id="qr-text-input"
+              rows="4"
+              placeholder="Enter URL or text (e.g. https://example.com)"
+              class="mt-2 block w-full rounded-xl border border-[#e0e3e7] bg-[#f8fafd] p-3.5 font-mono text-sm text-[#1f1f1f] placeholder:text-[#747775] focus:border-[#0b57d0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b57d0]/15 dark:border-[#333537] dark:bg-[#131314] dark:text-[#e3e3e3] dark:placeholder:text-[#8e918f] dark:focus:border-[#a8c7fa] dark:focus:bg-[#1e1f20]"
+            ></textarea>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="qr-fg-color" class="block text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                Foreground Color
+              </label>
+              <div class="mt-2 flex items-center gap-3 rounded-xl border border-[#e0e3e7] bg-[#f8fafd] p-2 dark:border-[#333537] dark:bg-[#131314]">
+                <input id="qr-fg-color" type="color" value="#1f1f1f" class="h-8 w-10 cursor-pointer rounded-lg border-0 bg-transparent" />
+                <span id="qr-fg-label" class="font-mono text-xs text-[#1f1f1f] dark:text-[#e3e3e3]">#1F1F1F</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="qr-bg-color" class="block text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                Background Color
+              </label>
+              <div class="mt-2 flex items-center gap-3 rounded-xl border border-[#e0e3e7] bg-[#f8fafd] p-2 dark:border-[#333537] dark:bg-[#131314]">
+                <input id="qr-bg-color" type="color" value="#FFFFFF" class="h-8 w-10 cursor-pointer rounded-lg border-0 bg-transparent" />
+                <span id="qr-bg-label" class="font-mono text-xs text-[#1f1f1f] dark:text-[#e3e3e3]">#FFFFFF</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="qr-size-select" class="block text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+              Export Resolution
+            </label>
+            <select
+              id="qr-size-select"
+              class="mt-2 h-11 w-full rounded-xl border border-[#e0e3e7] bg-[#f8fafd] px-3.5 text-sm text-[#1f1f1f] focus:border-[#0b57d0] focus:outline-none dark:border-[#333537] dark:bg-[#131314] dark:text-[#e3e3e3] dark:focus:border-[#a8c7fa]"
+            >
+              <option value="256">256 × 256 px (Standard)</option>
+              <option value="512" selected>512 × 512 px (High DPI)</option>
+              <option value="1024">1024 × 1024 px (Print)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all hover:border-[#c4c7c5] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746]">
+        <div class="w-full text-left">
+          <h2 class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Live Preview</h2>
+          <p class="mt-0.5 text-xs text-[#444746] dark:text-[#c4c7c5]">Updates automatically as you type.</p>
+        </div>
+
+        <div class="my-6 flex min-h-[240px] w-full items-center justify-center rounded-2xl border border-[#e0e3e7] bg-[#f8fafd] p-6 dark:border-[#333537] dark:bg-[#131314]">
+          <div id="qr-preview-box" class="overflow-hidden rounded-xl"></div>
+          <div id="qr-empty-msg" class="text-center">
+            <i class="fa-solid fa-qrcode text-3xl text-[#c4c7c5] dark:text-[#444746]" aria-hidden="true"></i>
+            <p class="mt-2 text-xs text-[#444746] dark:text-[#c4c7c5]">
+              Type any URL or text to render a QR code.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex w-full gap-3">
+          <button
+            id="qr-download-btn"
+            type="button"
+            class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#0b57d0] px-5 text-sm font-medium text-white transition-colors hover:bg-[#0842a0] dark:bg-[#a8c7fa] dark:text-[#062e6f] dark:hover:bg-[#8ab4f8]"
+          >
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <span>Download PNG</span>
+          </button>
+          <button
+            id="qr-copy-text-btn"
+            type="button"
+            class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#e0e3e7] bg-white px-5 text-sm font-medium text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#131314] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+          >
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCANNER -->
+    <section id="panel-scanner" class="mt-8 hidden grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Live Camera Scanner</h2>
+            <p class="mt-0.5 text-xs text-[#444746] dark:text-[#c4c7c5]">Processed locally from your webcam.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="cam-flip-btn"
+              type="button"
+              class="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e0e3e7] px-3.5 text-xs font-medium text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+            >
+              <i class="fa-solid fa-camera-rotate" aria-hidden="true"></i>
+              <span>Flip</span>
+            </button>
+            <button
+              id="cam-toggle-btn"
+              type="button"
+              class="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0b57d0] px-4 text-xs font-medium text-white transition-colors hover:bg-[#0842a0] dark:bg-[#a8c7fa] dark:text-[#062e6f] dark:hover:bg-[#8ab4f8]"
+            >
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+              <span>Start Camera</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 overflow-hidden rounded-2xl border border-[#e0e3e7] bg-[#f8fafd] dark:border-[#333537] dark:bg-[#131314]">
+          <div id="qr-reader" class="min-h-[280px] w-full"></div>
+        </div>
+
+        <div id="cam-error-banner" class="mt-3 hidden rounded-xl border border-[#f2b8b5] bg-[#fce8e6] p-3 text-xs text-[#8c1d18] dark:border-[#8c1d18] dark:bg-[#601410]/50 dark:text-[#f2b8b5]"></div>
+
+        <p id="cam-status" class="mt-3 text-xs text-[#444746] dark:text-[#c4c7c5]">
+          Camera idle. Click "Start Camera" or drop an image file on the right.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Google Drive style dropzone -->
+        <div
+          id="qr-dropzone"
+          class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#c4c7c5] bg-white p-8 text-center transition-colors hover:border-[#0b57d0] hover:bg-[#f8fafd] dark:border-[#444746] dark:bg-[#1e1f20] dark:hover:border-[#a8c7fa] dark:hover:bg-[#28292a]/50"
+        >
+          <input id="qr-file-input" type="file" accept="image/*" class="hidden" />
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#d3e3fd]/70 text-[#0b57d0] dark:bg-[#004a77]/60 dark:text-[#a8c7fa]">
+            <i class="fa-solid fa-cloud-arrow-up text-lg" aria-hidden="true"></i>
+          </span>
+          <p class="mt-4 text-sm font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+            Scan QR from Image File
+          </p>
+          <p class="mt-1 text-xs text-[#444746] dark:text-[#c4c7c5]">
+            Drag &amp; drop a PNG, JPG, or WebP screenshot here, or click to browse.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-display text-sm font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Decoded Output</h3>
+            <button
+              id="scan-copy-btn"
+              type="button"
+              class="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#e0e3e7] px-3.5 text-xs font-medium text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+            >
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+          <textarea
+            id="scan-result-output"
+            rows="4"
+            readonly
+            placeholder="Scanned QR or barcode data will appear here and copy automatically..."
+            class="mt-3 block w-full rounded-xl border border-[#e0e3e7] bg-[#f8fafd] p-3.5 font-mono text-xs text-[#1f1f1f] focus:outline-none dark:border-[#333537] dark:bg-[#131314] dark:text-[#e3e3e3]"
+          ></textarea>
+          <a
+            id="scan-open-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 hidden inline-flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] underline underline-offset-4 dark:text-[#a8c7fa]"
+          >
+            <span>Open detected URL</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-[#e0e3e7] bg-white dark:border-[#333537] dark:bg-[#1e1f20]">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[#444746] sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-[#c4c7c5]">
+      <p>&copy; <span id="year-span"></span> Artheid Studio · OmniKit</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="../docs/about.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">About</a>
+        <a href="../docs/privacy.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Privacy</a>
+        <a href="../docs/terms.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Terms</a>
+        <a href="https://support.artheid.workers.dev" target="_blank" rel="noopener noreferrer" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Support</a>
+        <a href="mailto:artheidstudio@gmail.com" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">artheidstudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="../js/tools-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('year-span').textContent = String(new Date().getFullYear());
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      function syncThemeIcon() {
+        themeIcon.className = document.documentElement.classList.contains('dark')
+          ? 'fa-solid fa-sun text-sm'
+          : 'fa-solid fa-moon text-sm';
+      }
+      syncThemeIcon();
+      themeBtn.addEventListener('click', function () {
+        var isDark = window.OmniKitUI.toggleTheme();
+        syncThemeIcon();
+        window.OmniKitUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+      });
+
+      var tabGenBtn = document.getElementById('tab-gen-btn');
+      var tabScanBtn = document.getElementById('tab-scan-btn');
+      var panelGen = document.getElementById('panel-generator');
+      var panelScan = document.getElementById('panel-scanner');
+
+      function switchTab(tab) {
+        var isGen = tab === 'gen';
+        panelGen.classList.toggle('hidden', !isGen);
+        panelScan.classList.toggle('hidden', isGen);
+        tabGenBtn.setAttribute('aria-selected', String(isGen));
+        tabScanBtn.setAttribute('aria-selected', String(!isGen));
+        tabGenBtn.className =
+          'rounded-full px-4 py-1.5 text-xs font-medium transition-all whitespace-nowrap ' +
+          (isGen
+            ? 'bg-[#d3e3fd] text-[#041e49] dark:bg-[#004a77] dark:text-[#c2e7ff]'
+            : 'text-[#444746] hover:bg-[#edf2fa] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]');
+        tabScanBtn.className =
+          'rounded-full px-4 py-1.5 text-xs font-medium transition-all whitespace-nowrap ' +
+          (!isGen
+            ? 'bg-[#d3e3fd] text-[#041e49] dark:bg-[#004a77] dark:text-[#c2e7ff]'
+            : 'text-[#444746] hover:bg-[#edf2fa] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]');
+      }
+
+      tabGenBtn.addEventListener('click', function () { switchTab('gen'); });
+      tabScanBtn.addEventListener('click', function () { switchTab('scan'); });
+
+      var qrInput = document.getElementById('qr-text-input');
+      var qrFg = document.getElementById('qr-fg-color');
+      var qrBg = document.getElementById('qr-bg-color');
+      var qrFgLabel = document.getElementById('qr-fg-label');
+      var qrBgLabel = document.getElementById('qr-bg-label');
+      var qrSize = document.getElementById('qr-size-select');
+      var previewBox = document.getElementById('qr-preview-box');
+      var emptyMsg = document.getElementById('qr-empty-msg');
+      var downloadBtn = document.getElementById('qr-download-btn');
+      var copyTextBtn = document.getElementById('qr-copy-text-btn');
+
+      function renderQR() {
+        var text = qrInput.value.trim();
+        qrFgLabel.textContent = qrFg.value.toUpperCase();
+        qrBgLabel.textContent = qrBg.value.toUpperCase();
+        previewBox.innerHTML = '';
+
+        if (!text) {
+          emptyMsg.classList.remove('hidden');
+          return;
+        }
+        emptyMsg.classList.add('hidden');
+
+        try {
+          new window.QRCode(previewBox, {
+            text: text,
+            width: 210,
+            height: 210,
+            colorDark: qrFg.value,
+            colorLight: qrBg.value,
+            correctLevel: window.QRCode.CorrectLevel.H,
+          });
+        } catch (err) {
+          emptyMsg.classList.remove('hidden');
+          emptyMsg.querySelector('p').textContent = 'Input exceeds QR byte capacity.';
+        }
+      }
+
+      qrInput.addEventListener('input', renderQR);
+      qrFg.addEventListener('input', renderQR);
+      qrBg.addEventListener('input', renderQR);
+      renderQR();
+
+      downloadBtn.addEventListener('click', function () {
+        var text = qrInput.value.trim();
+        if (!text) {
+          window.OmniKitUI.showToast('Enter text or URL before downloading', 'error');
+          return;
+        }
+        var size = Number(qrSize.value) || 512;
+        var offscreen = document.createElement('div');
+        new window.QRCode(offscreen, {
+          text: text,
+          width: size,
+          height: size,
+          colorDark: qrFg.value,
+          colorLight: qrBg.value,
+          correctLevel: window.QRCode.CorrectLevel.H,
+        });
+
+        setTimeout(function () {
+          var canvas = offscreen.querySelector('canvas');
+          var img = offscreen.querySelector('img');
+          var dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+          if (!dataUrl) {
+            window.OmniKitUI.showToast('Could not export PNG file', 'error');
+            return;
+          }
+          var a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = 'omnikit-qr-' + size + 'px.png';
+          a.click();
+          window.OmniKitUI.showToast('File ready', 'success');
+        }, 40);
+      });
+
+      copyTextBtn.addEventListener('click', function () {
+        if (!qrInput.value.trim()) {
+          window.OmniKitUI.showToast('Nothing to copy', 'info');
+          return;
+        }
+        navigator.clipboard.writeText(qrInput.value).then(function () {
+          window.OmniKitUI.showToast('Copied to clipboard', 'success');
+        }).catch(function () {
+          window.OmniKitUI.showToast('Clipboard access denied', 'error');
+        });
+      });
+
+      var html5QrCode = null;
+      var isScanning = false;
+      var cameraList = [];
+      var cameraIndex = 0;
+      var facingMode = 'environment';
+
+      var camToggleBtn = document.getElementById('cam-toggle-btn');
+      var camFlipBtn = document.getElementById('cam-flip-btn');
+      var camStatus = document.getElementById('cam-status');
+      var camErrorBanner = document.getElementById('cam-error-banner');
+      var scanOutput = document.getElementById('scan-result-output');
+      var scanCopyBtn = document.getElementById('scan-copy-btn');
+      var scanOpenLink = document.getElementById('scan-open-link');
+      var dropzone = document.getElementById('qr-dropzone');
+      var fileInput = document.getElementById('qr-file-input');
+
+      function showCameraError(msg) {
+        camErrorBanner.textContent = msg;
+        camErrorBanner.classList.remove('hidden');
+      }
+
+      function clearCameraError() {
+        camErrorBanner.classList.add('hidden');
+        camErrorBanner.textContent = '';
+      }
+
+      function handleDecodedText(decodedText) {
+        scanOutput.value = decodedText;
+        if (/^https?:\/\//i.test(decodedText)) {
+          scanOpenLink.href = decodedText;
+          scanOpenLink.classList.remove('hidden');
+        } else {
+          scanOpenLink.classList.add('hidden');
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(decodedText).then(function () {
+            window.OmniKitUI.showToast('Copied to clipboard', 'success');
+          }).catch(function () {
+            window.OmniKitUI.showToast('QR code decoded', 'success');
+          });
+        } else {
+          window.OmniKitUI.showToast('QR code decoded', 'success');
+        }
+      }
+
+      function ensureScannerInstance() {
+        if (!html5QrCode) {
+          html5QrCode = new window.Html5Qrcode('qr-reader');
+        }
+        return html5QrCode;
+      }
+
+      async function requestWebcamPermission() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Webcam API unavailable in this browser context.');
+        }
+        var stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        stream.getTracks().forEach(function (track) { track.stop(); });
+      }
+
+      async function startCamera() {
+        clearCameraError();
+        camStatus.textContent = 'Requesting camera permission...';
+
+        try {
+          await requestWebcamPermission();
+        } catch (permErr) {
+          var reason =
+            permErr && permErr.name === 'NotAllowedError'
+              ? 'Camera permission denied. Allow camera access or drop an image file on the right.'
+              : permErr && permErr.name === 'NotFoundError'
+              ? 'No webcam detected on this device. Use the image upload scanner on the right.'
+              : 'Camera unavailable (' + (permErr && permErr.message ? permErr.message : 'blocked') + '). Use the image scanner fallback.';
+          showCameraError(reason);
+          camStatus.textContent = 'Camera unavailable.';
+          window.OmniKitUI.showToast('Camera access unavailable', 'error');
+          return;
+        }
+
+        try {
+          cameraList = await window.Html5Qrcode.getCameras();
+        } catch (e) {
+          cameraList = [];
+        }
+
+        var scanner = ensureScannerInstance();
+        var cameraConfig =
+          cameraList.length > 0
+            ? cameraList[cameraIndex % cameraList.length].id
+            : { facingMode: facingMode };
+
+        try {
+          await scanner.start(
+            cameraConfig,
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            function (decodedText) {
+              handleDecodedText(decodedText);
+              stopCamera();
+            },
+            function () {}
+          );
+          isScanning = true;
+          camToggleBtn.innerHTML = '<i class="fa-solid fa-stop" aria-hidden="true"></i><span>Stop Camera</span>';
+          camStatus.textContent =
+            cameraList.length > 0
+              ? 'Scanning with ' + (cameraList[cameraIndex % cameraList.length].label || 'Camera') + '.'
+              : 'Scanning active (' + facingMode + ').';
+        } catch (startErr) {
+          try {
+            await scanner.start(
+              { facingMode: 'user' },
+              { fps: 10, qrbox: { width: 220, height: 220 } },
+              function (decodedText) {
+                handleDecodedText(decodedText);
+                stopCamera();
+              },
+              function () {}
+            );
+            isScanning = true;
+            camToggleBtn.innerHTML = '<i class="fa-solid fa-stop" aria-hidden="true"></i><span>Stop Camera</span>';
+            camStatus.textContent = 'Scanning active.';
+          } catch (fallbackErr) {
+            showCameraError('Unable to open video stream. Use the image file scanner on the right.');
+            camStatus.textContent = 'Camera start failed.';
+            window.OmniKitUI.showToast('Could not start camera', 'error');
+          }
+        }
+      }
+
+      function stopCamera() {
+        if (!html5QrCode || !isScanning) return Promise.resolve();
+        return html5QrCode
+          .stop()
+          .then(function () {
+            isScanning = false;
+            camToggleBtn.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i><span>Start Camera</span>';
+            camStatus.textContent = 'Camera stopped.';
+          })
+          .catch(function () {
+            isScanning = false;
+          });
+      }
+
+      camToggleBtn.addEventListener('click', function () {
+        if (isScanning) {
+          stopCamera();
+        } else {
+          startCamera();
+        }
+      });
+
+      camFlipBtn.addEventListener('click', function () {
+        if (cameraList.length > 1) {
+          cameraIndex = (cameraIndex + 1) % cameraList.length;
+        } else {
+          facingMode = facingMode === 'environment' ? 'user' : 'environment';
+        }
+        if (isScanning) {
+          stopCamera().then(startCamera);
+        } else {
+          window.OmniKitUI.showToast('Camera preference switched', 'info');
+        }
+      });
+
+      function scanImageFile(file) {
+        if (!file) return;
+        clearCameraError();
+        var scanner = ensureScannerInstance();
+        var runScan = function () {
+          scanner
+            .scanFile(file, true)
+            .then(function (decodedText) {
+              handleDecodedText(decodedText);
+            })
+            .catch(function () {
+              window.OmniKitUI.showToast('No QR code detected in image', 'error');
+            });
+        };
+        if (isScanning) {
+          stopCamera().then(runScan);
+        } else {
+          runScan();
+        }
+      }
+
+      dropzone.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) scanImageFile(e.target.files[0]);
+        e.target.value = '';
+      });
+      dropzone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        dropzone.classList.add('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+      });
+      dropzone.addEventListener('dragleave', function () {
+        dropzone.classList.remove('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+      });
+      dropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropzone.classList.remove('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+        if (e.dataTransfer && e.dataTransfer.files[0]) scanImageFile(e.dataTransfer.files[0]);
+      });
+
+      scanCopyBtn.addEventListener('click', function () {
+        if (!scanOutput.value) return;
+        navigator.clipboard.writeText(scanOutput.value).then(function () {
+          window.OmniKitUI.showToast('Copied to clipboard', 'success');
+        }).catch(function () {
+          window.OmniKitUI.showToast('Clipboard access denied', 'error');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "OmniKit — Artheid Studio",
+  "description": "A minimalist, client-side web utility platform crafted by Artheid Studio for developers and designers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

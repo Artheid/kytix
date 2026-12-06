@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Typing &amp; Audio Reader — OmniKit | Artheid Studio</title>
+  <meta name="description" content="Cross-browser Speech-to-Text voice typing in English and Bengali plus Text-to-Speech reader using native Web Speech APIs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('omnikit-theme');
+        if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-[#f8fafd] font-sans text-[#1f1f1f] antialiased transition-colors duration-200 dark:bg-[#131314] dark:text-[#e3e3e3]">
+
+  <header class="sticky top-0 z-40 border-b border-[#e0e3e7] bg-[#f8fafd]/90 backdrop-blur-md dark:border-[#333537] dark:bg-[#131314]/90">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <a href="../index.html" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#e3e3e3]">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#d3e3fd] text-sm text-[#0b57d0] dark:bg-[#004a77] dark:text-[#a8c7fa]">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+        </span>
+        <span>OmniKit</span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://support.artheid.workers.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-[#444746] transition-colors hover:bg-[#e8edf5] hover:text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#c4c7c5] dark:hover:bg-[#1e1f20] dark:hover:text-[#e3e3e3]"
+        >
+          <i class="fa-regular fa-circle-question text-sm" aria-hidden="true"></i>
+          <span>Support</span>
+        </a>
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Toggle theme"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e0e3e7] bg-white text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+        >
+          <i id="theme-icon" class="fa-solid fa-moon text-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#444746] dark:text-[#c4c7c5]">
+      <a href="../index.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Home</a>
+      <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+      <a href="../index.html#tools-hub" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Tools</a>
+      <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+      <span class="font-medium text-[#1f1f1f] dark:text-[#e3e3e3]">Voice Typing &amp; Audio Reader</span>
+    </nav>
+
+    <div class="mt-5 border-b border-[#e0e3e7] pb-6 dark:border-[#333537]">
+      <h1 class="font-display text-2xl font-semibold tracking-tight text-[#1f1f1f] sm:text-3xl dark:text-[#e3e3e3]">
+        Voice Typing &amp; Audio Reader
+      </h1>
+      <p class="mt-1.5 text-sm text-[#444746] dark:text-[#c4c7c5]">
+        Real-time browser dictation with English &amp; Bengali toggling and natural text-to-speech playback.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <!-- SECTION 1: SPEECH TO TEXT -->
+      <section class="flex flex-col rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Speech-to-Text Dictation
+            </h2>
+            <p class="mt-0.5 text-xs text-[#444746] dark:text-[#c4c7c5]">
+              Continuous listening with live interim transcript
+            </p>
+          </div>
+
+          <!-- M3 Tonal Language Switch -->
+          <div class="inline-flex rounded-full border border-[#e0e3e7] bg-[#f8fafd] p-1 dark:border-[#333537] dark:bg-[#131314]" role="group" aria-label="Dictation language">
+            <button
+              id="lang-en-btn"
+              type="button"
+              data-lang="en-US"
+              class="rounded-full bg-[#d3e3fd] px-3.5 py-1 text-xs font-medium text-[#041e49] transition-all whitespace-nowrap dark:bg-[#004a77] dark:text-[#c2e7ff]"
+            >
+              English (en-US)
+            </button>
+            <button
+              id="lang-bn-btn"
+              type="button"
+              data-lang="bn-BD"
+              class="rounded-full px-3.5 py-1 text-xs font-medium text-[#444746] transition-all hover:bg-[#edf2fa] whitespace-nowrap dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+            >
+              বাংলা (bn-BD)
+            </button>
+          </div>
+        </div>
+
+        <!-- Mic Control & Recording State -->
+        <div class="mt-5 flex flex-wrap items-center gap-4">
+          <button
+            id="mic-toggle-btn"
+            type="button"
+            class="inline-flex h-11 items-center gap-2.5 rounded-full bg-[#0b57d0] px-5 text-sm font-medium text-white transition-all hover:bg-[#0842a0] dark:bg-[#a8c7fa] dark:text-[#062e6f] dark:hover:bg-[#8ab4f8]"
+          >
+            <i id="mic-icon" class="fa-solid fa-microphone" aria-hidden="true"></i>
+            <span id="mic-label">Start Recording</span>
+          </button>
+
+          <span id="stt-status" class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+            Ready · English (en-US)
+          </span>
+        </div>
+
+        <div id="stt-error-box" class="mt-4 hidden rounded-xl border border-[#f2b8b5] bg-[#fce8e6] p-3 text-xs text-[#8c1d18] dark:border-[#8c1d18] dark:bg-[#601410]/50 dark:text-[#f2b8b5]"></div>
+
+        <div id="stt-interim-box" class="mt-4 hidden rounded-xl border border-[#e0e3e7] bg-[#f8fafd] px-3.5 py-2.5 text-xs italic text-[#444746] dark:border-[#333537] dark:bg-[#131314] dark:text-[#c4c7c5]"></div>
+
+        <label for="stt-output" class="sr-only">Dictated transcript</label>
+        <textarea
+          id="stt-output"
+          rows="10"
+          placeholder="Click Start Recording and speak clearly into your microphone..."
+          class="mt-4 block w-full flex-1 rounded-xl border border-[#e0e3e7] bg-[#f8fafd] p-4 text-sm leading-relaxed text-[#1f1f1f] placeholder:text-[#747775] focus:border-[#0b57d0] focus:bg-white focus:outline-none dark:border-[#333537] dark:bg-[#131314] dark:text-[#e3e3e3] dark:placeholder:text-[#8e918f] dark:focus:border-[#a8c7fa] dark:focus:bg-[#1e1f20]"
+        ></textarea>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="stt-clear-btn"
+            type="button"
+            class="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e0e3e7] px-4 text-xs font-medium text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+          >
+            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+            <span>Clear</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="stt-download-btn"
+              type="button"
+              class="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e0e3e7] px-4 text-xs font-medium text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+            >
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              <span>.txt</span>
+            </button>
+            <button
+              id="stt-copy-btn"
+              type="button"
+              class="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0b57d0] px-4 text-xs font-medium text-white transition-colors hover:bg-[#0842a0] dark:bg-[#a8c7fa] dark:text-[#062e6f] dark:hover:bg-[#8ab4f8]"
+            >
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copy Text</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: TEXT TO SPEECH -->
+      <section class="flex flex-col rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
+        <div>
+          <h2 class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+            Text-to-Speech Audio Reader
+          </h2>
+          <p class="mt-0.5 text-xs text-[#444746] dark:text-[#c4c7c5]">
+            System voice synthesis with adjustable speed and pitch
+          </p>
+        </div>
+
+        <label for="tts-input" class="sr-only">Text to read aloud</label>
+        <textarea
+          id="tts-input"
+          rows="7"
+          placeholder="Type or paste any text to read aloud..."
+          class="mt-4 block w-full rounded-xl border border-[#e0e3e7] bg-[#f8fafd] p-4 text-sm leading-relaxed text-[#1f1f1f] placeholder:text-[#747775] focus:border-[#0b57d0] focus:bg-white focus:outline-none dark:border-[#333537] dark:bg-[#131314] dark:text-[#e3e3e3] dark:placeholder:text-[#8e918f] dark:focus:border-[#a8c7fa] dark:focus:bg-[#1e1f20]"
+        >OmniKit runs 100% inside your browser. Paste any article, note, or transcript here to listen locally.</textarea>
+
+        <div class="mt-5 space-y-4">
+          <div>
+            <label for="tts-voice" class="block text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+              System Voice
+            </label>
+            <select
+              id="tts-voice"
+              class="mt-1.5 h-10 w-full rounded-xl border border-[#e0e3e7] bg-[#f8fafd] px-3 text-xs font-medium text-[#1f1f1f] focus:border-[#0b57d0] focus:outline-none dark:border-[#333537] dark:bg-[#131314] dark:text-[#e3e3e3]"
+            ></select>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <div class="flex items-center justify-between text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                <label for="tts-rate">Rate / Speed</label>
+                <span id="tts-rate-val" class="font-mono tabular-nums text-[#0b57d0] dark:text-[#a8c7fa]">1.0x</span>
+              </div>
+              <input id="tts-rate" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="mt-2 w-full accent-[#0b57d0] dark:accent-[#a8c7fa]" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                <label for="tts-pitch">Pitch</label>
+                <span id="tts-pitch-val" class="font-mono tabular-nums text-[#0b57d0] dark:text-[#a8c7fa]">1.0</span>
+              </div>
+              <input id="tts-pitch" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="mt-2 w-full accent-[#0b57d0] dark:accent-[#a8c7fa]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-2.5">
+          <button
+            id="tts-play-btn"
+            type="button"
+            class="inline-flex h-11 items-center gap-2 rounded-full bg-[#0b57d0] px-5 text-sm font-medium text-white transition-colors hover:bg-[#0842a0] dark:bg-[#a8c7fa] dark:text-[#062e6f] dark:hover:bg-[#8ab4f8]"
+          >
+            <i class="fa-solid fa-play" aria-hidden="true"></i>
+            <span>Play</span>
+          </button>
+
+          <button
+            id="tts-pause-btn"
+            type="button"
+            class="inline-flex h-11 items-center gap-2 rounded-full border border-[#e0e3e7] bg-white px-4 text-sm font-medium text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#131314] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+          >
+            <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            <span id="tts-pause-label">Pause</span>
+          </button>
+
+          <button
+            id="tts-stop-btn"
+            type="button"
+            class="inline-flex h-11 items-center gap-2 rounded-full border border-[#e0e3e7] bg-white px-4 text-sm font-medium text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#131314] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+          >
+            <i class="fa-solid fa-stop" aria-hidden="true"></i>
+            <span>Stop</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-[#e0e3e7] bg-white dark:border-[#333537] dark:bg-[#1e1f20]">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[#444746] sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-[#c4c7c5]">
+      <p>&copy; <span id="year-span"></span> Artheid Studio · OmniKit</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="../docs/about.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">About</a>
+        <a href="../docs/privacy.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Privacy</a>
+        <a href="../docs/terms.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Terms</a>
+        <a href="https://support.artheid.workers.dev" target="_blank" rel="noopener noreferrer" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Support</a>
+        <a href="mailto:artheidstudio@gmail.com" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">artheidstudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/tools-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('year-span').textContent = String(new Date().getFullYear());
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      function syncThemeIcon() {
+        themeIcon.className = document.documentElement.classList.contains('dark')
+          ? 'fa-solid fa-sun text-sm'
+          : 'fa-solid fa-moon text-sm';
+      }
+      syncThemeIcon();
+      themeBtn.addEventListener('click', function () {
+        var isDark = window.OmniKitUI.toggleTheme();
+        syncThemeIcon();
+        window.OmniKitUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+      });
+
+      var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var micBtn = document.getElementById('mic-toggle-btn');
+      var micIcon = document.getElementById('mic-icon');
+      var micLabel = document.getElementById('mic-label');
+      var langEnBtn = document.getElementById('lang-en-btn');
+      var langBnBtn = document.getElementById('lang-bn-btn');
+      var sttStatus = document.getElementById('stt-status');
+      var sttErrorBox = document.getElementById('stt-error-box');
+      var sttInterim = document.getElementById('stt-interim-box');
+      var sttOutput = document.getElementById('stt-output');
+      var sttClearBtn = document.getElementById('stt-clear-btn');
+      var sttCopyBtn = document.getElementById('stt-copy-btn');
+      var sttDownloadBtn = document.getElementById('stt-download-btn');
+
+      var currentLang = 'en-US';
+      var recognition = null;
+      var userWantsRecording = false;
+      var isListening = false;
+
+      function showSttError(msg) {
+        sttErrorBox.textContent = msg;
+        sttErrorBox.classList.remove('hidden');
+      }
+
+      function clearSttError() {
+        sttErrorBox.textContent = '';
+        sttErrorBox.classList.add('hidden');
+      }
+
+      function setRecordingVisual(active) {
+        isListening = active;
+        if (active) {
+          micBtn.className =
+            'inline-flex h-11 items-center gap-2.5 rounded-full bg-[#b3261e] px-5 text-sm font-medium text-white ring-4 ring-[#b3261e]/25 animate-pulse transition-all hover:bg-[#8c1d18] dark:bg-[#f2b8b5] dark:text-[#601410] dark:ring-[#f2b8b5]/30';
+          micIcon.className = 'fa-solid fa-microphone-slash';
+          micLabel.textContent = 'Stop Recording';
+          sttStatus.textContent =
+            'Listening (' + (currentLang === 'bn-BD' ? 'বাংলা · bn-BD' : 'English · en-US') + ')...';
+        } else {
+          micBtn.className =
+            'inline-flex h-11 items-center gap-2.5 rounded-full bg-[#0b57d0] px-5 text-sm font-medium text-white transition-all hover:bg-[#0842a0] dark:bg-[#a8c7fa] dark:text-[#062e6f] dark:hover:bg-[#8ab4f8]';
+          micIcon.className = 'fa-solid fa-microphone';
+          micLabel.textContent = 'Start Recording';
+          sttStatus.textContent =
+            'Ready · ' + (currentLang === 'bn-BD' ? 'বাংলা (bn-BD)' : 'English (en-US)');
+          sttInterim.classList.add('hidden');
+          sttInterim.textContent = '';
+        }
+      }
+
+      function updateLanguageButtons(lang) {
+        currentLang = lang;
+        var isEn = lang === 'en-US';
+        langEnBtn.className =
+          'rounded-full px-3.5 py-1 text-xs font-medium transition-all whitespace-nowrap ' +
+          (isEn
+            ? 'bg-[#d3e3fd] text-[#041e49] dark:bg-[#004a77] dark:text-[#c2e7ff]'
+            : 'text-[#444746] hover:bg-[#edf2fa] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]');
+        langBnBtn.className =
+          'rounded-full px-3.5 py-1 text-xs font-medium transition-all whitespace-nowrap ' +
+          (!isEn
+            ? 'bg-[#d3e3fd] text-[#041e49] dark:bg-[#004a77] dark:text-[#c2e7ff]'
+            : 'text-[#444746] hover:bg-[#edf2fa] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]');
+
+        if (!isListening) {
+          setRecordingVisual(false);
+        }
+      }
+
+      function createRecognition() {
+        if (!SpeechRecognition) return null;
+        var rec = new SpeechRecognition();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        rec.lang = currentLang;
+
+        rec.onstart = function () {
+          clearSttError();
+          setRecordingVisual(true);
+        };
+
+        rec.onresult = function (event) {
+          var interim = '';
+          var finalText = '';
+          for (var i = event.resultIndex; i < event.results.length; i++) {
+            var transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalText += transcript + ' ';
+            } else {
+              interim += transcript;
+            }
+          }
+
+          if (finalText) {
+            var existing = sttOutput.value;
+            var spacer = existing && !/\s$/.test(existing) ? ' ' : '';
+            sttOutput.value = existing + spacer + finalText.trim();
+          }
+
+          if (interim.trim()) {
+            sttInterim.textContent = interim;
+            sttInterim.classList.remove('hidden');
+          } else {
+            sttInterim.classList.add('hidden');
+            sttInterim.textContent = '';
+          }
+        };
+
+        rec.onerror = function (event) {
+          var errCode = event.error || 'unknown';
+          if (errCode === 'no-speech') return;
+          if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+            userWantsRecording = false;
+            showSttError('Microphone permission denied. Allow microphone access in your browser bar.');
+            window.OmniKitUI.showToast('Microphone permission denied', 'error');
+          } else if (errCode === 'audio-capture') {
+            userWantsRecording = false;
+            showSttError('No microphone device detected.');
+            window.OmniKitUI.showToast('No microphone found', 'error');
+          } else if (errCode === 'network') {
+            userWantsRecording = false;
+            showSttError('Browser speech recognition service requires an active network connection.');
+            window.OmniKitUI.showToast('Speech service network error', 'error');
+          } else if (errCode !== 'aborted') {
+            showSttError('Speech recognition error: ' + errCode);
+          }
+        };
+
+        rec.onend = function () {
+          setRecordingVisual(false);
+          if (userWantsRecording) {
+            setTimeout(function () {
+              if (!userWantsRecording) return;
+              try {
+                recognition = createRecognition();
+                recognition.start();
+              } catch (e) {
+                userWantsRecording = false;
+                setRecordingVisual(false);
+              }
+            }, 150);
+          }
+        };
+
+        return rec;
+      }
+
+      async function startDictation() {
+        clearSttError();
+        if (!SpeechRecognition) {
+          showSttError('Web SpeechRecognition is not supported in this browser. Try Chrome, Edge, or Safari.');
+          window.OmniKitUI.showToast('SpeechRecognition unsupported', 'error');
+          return;
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            stream.getTracks().forEach(function (track) { track.stop(); });
+          } catch (micErr) {
+            var message =
+              micErr && micErr.name === 'NotAllowedError'
+                ? 'Microphone permission denied. Allow microphone access to dictate.'
+                : 'Microphone unavailable (' + (micErr && micErr.message ? micErr.message : 'device error') + ').';
+            showSttError(message);
+            window.OmniKitUI.showToast('Microphone permission required', 'error');
+            return;
+          }
+        }
+
+        userWantsRecording = true;
+        recognition = createRecognition();
+        try {
+          recognition.start();
+        } catch (err) {
+          userWantsRecording = false;
+          showSttError('Could not start speech recognition.');
+          window.OmniKitUI.showToast('Failed to start dictation', 'error');
+        }
+      }
+
+      function stopDictation() {
+        userWantsRecording = false;
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        setRecordingVisual(false);
+      }
+
+      if (!SpeechRecognition) {
+        showSttError('Web SpeechRecognition is not supported in this browser. Try Chrome or Edge.');
+        micBtn.disabled = true;
+        micBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+
+      micBtn.addEventListener('click', function () {
+        if (userWantsRecording || isListening) {
+          stopDictation();
+          window.OmniKitUI.showToast('Dictation stopped', 'info');
+        } else {
+          startDictation();
+        }
+      });
+
+      function handleLangSwitch(nextLang) {
+        if (nextLang === currentLang) return;
+        updateLanguageButtons(nextLang);
+        window.OmniKitUI.showToast(
+          'Language: ' + (nextLang === 'bn-BD' ? 'Bengali (bn-BD)' : 'English (en-US)'),
+          'info'
+        );
+        if (userWantsRecording && recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+      }
+
+      langEnBtn.addEventListener('click', function () { handleLangSwitch('en-US'); });
+      langBnBtn.addEventListener('click', function () { handleLangSwitch('bn-BD'); });
+
+      sttClearBtn.addEventListener('click', function () {
+        sttOutput.value = '';
+        window.OmniKitUI.showToast('Transcript cleared', 'info');
+      });
+
+      sttCopyBtn.addEventListener('click', function () {
+        if (!sttOutput.value.trim()) {
+          window.OmniKitUI.showToast('Nothing to copy', 'info');
+          return;
+        }
+        navigator.clipboard.writeText(sttOutput.value).then(function () {
+          window.OmniKitUI.showToast('Copied to clipboard', 'success');
+        }).catch(function () {
+          window.OmniKitUI.showToast('Clipboard access denied', 'error');
+        });
+      });
+
+      sttDownloadBtn.addEventListener('click', function () {
+        if (!sttOutput.value.trim()) {
+          window.OmniKitUI.showToast('Nothing to export', 'info');
+          return;
+        }
+        var blob = new Blob([sttOutput.value], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'omnikit-transcript.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        window.OmniKitUI.showToast('File ready', 'success');
+      });
+
+      // SECTION 2: Text-to-Speech Reader
+      var synth = window.speechSynthesis;
+      var ttsInput = document.getElementById('tts-input');
+      var ttsVoice = document.getElementById('tts-voice');
+      var ttsRate = document.getElementById('tts-rate');
+      var ttsPitch = document.getElementById('tts-pitch');
+      var ttsRateVal = document.getElementById('tts-rate-val');
+      var ttsPitchVal = document.getElementById('tts-pitch-val');
+      var playBtn = document.getElementById('tts-play-btn');
+      var pauseBtn = document.getElementById('tts-pause-btn');
+      var pauseLabel = document.getElementById('tts-pause-label');
+      var stopBtn = document.getElementById('tts-stop-btn');
+
+      var voices = [];
+
+      function populateVoices() {
+        if (!synth) return;
+        voices = synth.getVoices();
+        ttsVoice.innerHTML = '';
+        if (voices.length === 0) {
+          var opt = document.createElement('option');
+          opt.textContent = 'Default System Voice';
+          ttsVoice.appendChild(opt);
+          return;
+        }
+        voices.forEach(function (v, idx) {
+          var option = document.createElement('option');
+          option.value = String(idx);
+          option.textContent = v.name + ' (' + v.lang + ')';
+          if (v.default) option.selected = true;
+          ttsVoice.appendChild(option);
+        });
+      }
+
+      populateVoices();
+      if (synth && typeof synth.onvoiceschanged !== 'undefined') {
+        synth.onvoiceschanged = populateVoices;
+      }
+
+      ttsRate.addEventListener('input', function () {
+        ttsRateVal.textContent = Number(ttsRate.value).toFixed(1) + 'x';
+      });
+      ttsPitch.addEventListener('input', function () {
+        ttsPitchVal.textContent = Number(ttsPitch.value).toFixed(1);
+      });
+
+      playBtn.addEventListener('click', function () {
+        if (!synth) {
+          window.OmniKitUI.showToast('Speech synthesis not supported', 'error');
+          return;
+        }
+        var text = ttsInput.value.trim();
+        if (!text) {
+          window.OmniKitUI.showToast('Enter text to read aloud', 'info');
+          return;
+        }
+        synth.cancel();
+        var utterance = new SpeechSynthesisUtterance(text);
+        var idx = Number(ttsVoice.value);
+        if (voices[idx]) {
+          utterance.voice = voices[idx];
+        }
+        utterance.rate = Number(ttsRate.value);
+        utterance.pitch = Number(ttsPitch.value);
+        utterance.onend = function () {
+          pauseLabel.textContent = 'Pause';
+        };
+        synth.speak(utterance);
+        pauseLabel.textContent = 'Pause';
+        window.OmniKitUI.showToast('Playing audio', 'info');
+      });
+
+      pauseBtn.addEventListener('click', function () {
+        if (!synth) return;
+        if (synth.paused) {
+          synth.resume();
+          pauseLabel.textContent = 'Pause';
+        } else if (synth.speaking) {
+          synth.pause();
+          pauseLabel.textContent = 'Resume';
+        }
+      });
+
+      stopBtn.addEventListener('click', function () {
+        if (!synth) return;
+        synth.cancel();
+        pauseLabel.textContent = 'Pause';
+        window.OmniKitUI.showToast('Audio stopped', 'info');
+      });
+    })();
+  </script>
+</body>
+</html>

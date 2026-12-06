@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXIF Privacy Shield — OmniKit | Artheid Studio</title>
+  <meta name="description" content="Inspect camera model, date, and GPS coordinates on photos, then strip all EXIF metadata using HTML5 Canvas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('omnikit-theme');
+        if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-[#f8fafd] font-sans text-[#1f1f1f] antialiased transition-colors duration-200 dark:bg-[#131314] dark:text-[#e3e3e3]">
+
+  <header class="sticky top-0 z-40 border-b border-[#e0e3e7] bg-[#f8fafd]/90 backdrop-blur-md dark:border-[#333537] dark:bg-[#131314]/90">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <a href="../index.html" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#e3e3e3]">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#d3e3fd] text-sm text-[#0b57d0] dark:bg-[#004a77] dark:text-[#a8c7fa]">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+        </span>
+        <span>OmniKit</span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://support.artheid.workers.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-[#444746] transition-colors hover:bg-[#e8edf5] hover:text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#c4c7c5] dark:hover:bg-[#1e1f20] dark:hover:text-[#e3e3e3]"
+        >
+          <i class="fa-regular fa-circle-question text-sm" aria-hidden="true"></i>
+          <span>Support</span>
+        </a>
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Toggle theme"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e0e3e7] bg-white text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+        >
+          <i id="theme-icon" class="fa-solid fa-moon text-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#444746] dark:text-[#c4c7c5]">
+      <a href="../index.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Home</a>
+      <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+      <a href="../index.html#tools-hub" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Tools</a>
+      <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+      <span class="font-medium text-[#1f1f1f] dark:text-[#e3e3e3]">EXIF Privacy Shield</span>
+    </nav>
+
+    <div class="mt-5 border-b border-[#e0e3e7] pb-6 dark:border-[#333537]">
+      <h1 class="font-display text-2xl font-semibold tracking-tight text-[#1f1f1f] sm:text-3xl dark:text-[#e3e3e3]">
+        EXIF Privacy Shield
+      </h1>
+      <p class="mt-1.5 text-sm text-[#444746] dark:text-[#c4c7c5]">
+        Inspect hidden camera details and GPS coordinates on photos, then strip all EXIF tags cleanly via HTML5 Canvas.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <div class="space-y-5">
+        <div
+          id="exif-dropzone"
+          class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#c4c7c5] bg-white p-8 text-center transition-colors hover:border-[#0b57d0] hover:bg-[#edf2fa]/40 dark:border-[#444746] dark:bg-[#1e1f20] dark:hover:border-[#a8c7fa] dark:hover:bg-[#28292a]/50"
+        >
+          <input id="exif-file-input" type="file" accept="image/*" class="hidden" />
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fce8e6]/80 text-[#b3261e] dark:bg-[#601410]/60 dark:text-[#f2b8b5]">
+            <i class="fa-solid fa-shield-halved text-lg" aria-hidden="true"></i>
+          </span>
+          <p class="mt-4 text-sm font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+            Drop photo to inspect &amp; scrub
+          </p>
+          <p class="mt-1 text-xs text-[#444746] dark:text-[#c4c7c5]">
+            JPG/JPEG files commonly retain camera and GPS tags · 100% browser-only
+          </p>
+        </div>
+
+        <div id="exif-preview-card" class="hidden rounded-2xl border border-[#e0e3e7] bg-white p-5 dark:border-[#333537] dark:bg-[#1e1f20]">
+          <div class="pb-3">
+            <p id="exif-file-name" class="truncate font-mono text-xs font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]"></p>
+            <p id="exif-file-dims" class="mt-0.5 font-mono text-xs tabular-nums text-[#444746] dark:text-[#c4c7c5]"></p>
+          </div>
+
+          <div class="overflow-hidden rounded-xl border border-[#e0e3e7] bg-[#f8fafd] dark:border-[#333537] dark:bg-[#131314]">
+            <img id="exif-preview-img" src="" alt="Uploaded photo preview" class="max-h-64 w-full object-contain" />
+          </div>
+
+          <button
+            id="wipe-download-btn"
+            type="button"
+            class="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0b57d0] px-5 text-sm font-medium text-white transition-colors hover:bg-[#0842a0] dark:bg-[#a8c7fa] dark:text-[#062e6f] dark:hover:bg-[#8ab4f8]"
+          >
+            <i class="fa-solid fa-eraser" aria-hidden="true"></i>
+            <span>Wipe Metadata &amp; Download</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border border-[#e0e3e7] bg-white dark:border-[#333537] dark:bg-[#1e1f20]">
+        <div class="flex items-center justify-between border-b border-[#e0e3e7] px-6 py-4 dark:border-[#333537]">
+          <div>
+            <h2 class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Metadata Details
+            </h2>
+            <p id="exif-summary" class="mt-0.5 text-xs text-[#444746] dark:text-[#c4c7c5]">
+              Waiting for photo upload...
+            </p>
+          </div>
+          <a
+            id="osm-map-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden inline-flex items-center gap-1.5 rounded-full bg-[#d3e3fd] px-3.5 py-1.5 text-xs font-medium text-[#041e49] transition-colors hover:bg-[#c2e7ff] dark:bg-[#004a77] dark:text-[#c2e7ff]"
+          >
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>OpenStreetMap</span>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <tbody id="exif-table-body" class="divide-y divide-[#e0e3e7] dark:divide-[#333537]">
+              <tr>
+                <td class="px-6 py-10 text-center text-xs text-[#444746] dark:text-[#c4c7c5]" colspan="2">
+                  Upload a photo on the left to inspect camera model, exposure, ISO, date, and GPS coordinates.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-[#e0e3e7] bg-white dark:border-[#333537] dark:bg-[#1e1f20]">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[#444746] sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-[#c4c7c5]">
+      <p>&copy; <span id="year-span"></span> Artheid Studio · OmniKit</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="../docs/about.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">About</a>
+        <a href="../docs/privacy.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Privacy</a>
+        <a href="../docs/terms.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Terms</a>
+        <a href="https://support.artheid.workers.dev" target="_blank" rel="noopener noreferrer" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Support</a>
+        <a href="mailto:artheidstudio@gmail.com" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">artheidstudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.min.js"></script>
+  <script src="../js/tools-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('year-span').textContent = String(new Date().getFullYear());
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      function syncThemeIcon() {
+        themeIcon.className = document.documentElement.classList.contains('dark')
+          ? 'fa-solid fa-sun text-sm'
+          : 'fa-solid fa-moon text-sm';
+      }
+      syncThemeIcon();
+      themeBtn.addEventListener('click', function () {
+        var isDark = window.OmniKitUI.toggleTheme();
+        syncThemeIcon();
+        window.OmniKitUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+      });
+
+      var dropzone = document.getElementById('exif-dropzone');
+      var fileInput = document.getElementById('exif-file-input');
+      var previewCard = document.getElementById('exif-preview-card');
+      var previewImg = document.getElementById('exif-preview-img');
+      var fileNameEl = document.getElementById('exif-file-name');
+      var fileDimsEl = document.getElementById('exif-file-dims');
+      var summaryEl = document.getElementById('exif-summary');
+      var tableBody = document.getElementById('exif-table-body');
+      var osmLink = document.getElementById('osm-map-link');
+      var wipeBtn = document.getElementById('wipe-download-btn');
+
+      var currentFile = null;
+      var loadedImageElement = null;
+
+      function dmsToDecimal(dms, ref) {
+        if (!Array.isArray(dms) || dms.length < 3) return null;
+        var deg = Number(dms[0]);
+        var min = Number(dms[1]);
+        var sec = Number(dms[2]);
+        if (isNaN(deg) || isNaN(min) || isNaN(sec)) return null;
+        var dec = deg + min / 60 + sec / 3600;
+        if (ref === 'S' || ref === 'W') dec = -dec;
+        return dec;
+      }
+
+      function formatShutter(val) {
+        if (val === undefined || val === null) return 'Not present';
+        var num = Number(val);
+        if (!num) return String(val);
+        if (num >= 1) return num.toFixed(1) + ' s';
+        return '1/' + Math.round(1 / num) + ' s';
+      }
+
+      function renderRows(rows) {
+        tableBody.innerHTML = '';
+        rows.forEach(function (row) {
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-[#f8fafd] dark:hover:bg-[#131314]/60';
+          var tdKey = document.createElement('td');
+          tdKey.className = 'px-6 py-3 text-xs font-medium text-[#444746] dark:text-[#c4c7c5]';
+          tdKey.textContent = row.label;
+          var tdVal = document.createElement('td');
+          tdVal.className = 'px-6 py-3 font-mono text-xs text-[#1f1f1f] dark:text-[#e3e3e3]';
+          tdVal.textContent = row.value;
+          tr.appendChild(tdKey);
+          tr.appendChild(tdVal);
+          tableBody.appendChild(tr);
+        });
+      }
+
+      function inspectFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          window.OmniKitUI.showToast('Please select a valid image file', 'error');
+          return;
+        }
+        currentFile = file;
+        fileNameEl.textContent = file.name;
+        osmLink.classList.add('hidden');
+        summaryEl.textContent = 'Reading EXIF headers...';
+
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            loadedImageElement = img;
+            fileDimsEl.textContent =
+              img.naturalWidth + ' × ' + img.naturalHeight + ' px · ' + Math.round(file.size / 1024) + ' KB';
+            previewImg.src = ev.target.result;
+            previewCard.classList.remove('hidden');
+
+            try {
+              window.EXIF.getData(img, function () {
+                var allTags = window.EXIF.getAllTags(this) || {};
+                var tagKeys = Object.keys(allTags);
+
+                var make = allTags.Make || '';
+                var model = allTags.Model || '';
+                var camera = (make + ' ' + model).trim() || 'Not present';
+                var shutter = formatShutter(allTags.ExposureTime);
+                var aperture = allTags.FNumber ? 'f/' + Number(allTags.FNumber).toFixed(1) : 'Not present';
+                var iso = allTags.ISOSpeedRatings ? 'ISO ' + allTags.ISOSpeedRatings : 'Not present';
+                var dateTaken = allTags.DateTimeOriginal || allTags.DateTime || 'Not present';
+                var software = allTags.Software || 'Not present';
+
+                var lat = dmsToDecimal(allTags.GPSLatitude, allTags.GPSLatitudeRef);
+                var lon = dmsToDecimal(allTags.GPSLongitude, allTags.GPSLongitudeRef);
+                var gpsString = 'Not present';
+                if (lat !== null && lon !== null) {
+                  gpsString = lat.toFixed(6) + ', ' + lon.toFixed(6);
+                  osmLink.href =
+                    'https://www.openstreetmap.org/?mlat=' +
+                    lat.toFixed(6) +
+                    '&mlon=' +
+                    lon.toFixed(6) +
+                    '#map=15/' +
+                    lat.toFixed(6) +
+                    '/' +
+                    lon.toFixed(6);
+                  osmLink.classList.remove('hidden');
+                }
+
+                summaryEl.textContent =
+                  tagKeys.length > 0
+                    ? tagKeys.length + ' EXIF tags detected'
+                    : 'No EXIF tags found in this image';
+
+                renderRows([
+                  { label: 'Camera Model', value: camera },
+                  { label: 'Exposure / Shutter', value: shutter },
+                  { label: 'Aperture', value: aperture },
+                  { label: 'ISO Sensitivity', value: iso },
+                  { label: 'Date Taken', value: String(dateTaken) },
+                  { label: 'Software', value: String(software) },
+                  { label: 'GPS Coordinates', value: gpsString },
+                ]);
+              });
+            } catch (e) {
+              summaryEl.textContent = 'No EXIF tags found';
+              renderRows([{ label: 'Status', value: 'Image contains no readable EXIF metadata' }]);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      dropzone.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) inspectFile(e.target.files[0]);
+        e.target.value = '';
+      });
+      dropzone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        dropzone.classList.add('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+      });
+      dropzone.addEventListener('dragleave', function () {
+        dropzone.classList.remove('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+      });
+      dropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropzone.classList.remove('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+        if (e.dataTransfer && e.dataTransfer.files[0]) inspectFile(e.dataTransfer.files[0]);
+      });
+
+      wipeBtn.addEventListener('click', function () {
+        if (!loadedImageElement || !currentFile) {
+          window.OmniKitUI.showToast('Upload a photo first', 'error');
+          return;
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = loadedImageElement.naturalWidth;
+        canvas.height = loadedImageElement.naturalHeight;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(loadedImageElement, 0, 0);
+
+        var isPng = currentFile.type === 'image/png';
+        var mime = isPng ? 'image/png' : 'image/jpeg';
+        var ext = isPng ? 'png' : 'jpg';
+        var baseName = currentFile.name.replace(/\.[^.]+$/, '');
+
+        canvas.toBlob(function (blob) {
+          if (!blob) {
+            window.OmniKitUI.showToast('Could not generate clean image', 'error');
+            return;
+          }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = baseName + '-clean.' + ext;
+          a.click();
+          URL.revokeObjectURL(url);
+          window.OmniKitUI.showToast('File ready', 'success');
+        }, mime, 0.94);
+      });
+    })();
+  </script>
+</body>
+</html>
