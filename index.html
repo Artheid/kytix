@@ -5,12 +5,41 @@
   <meta name="google-site-verification" content="WBSL7KIic5KXrhrd8LZB7NhTMVi6BgHPSyepPGnutsI" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kytix — Free, Private, In-Browser Utilities | Artheid Studio</title>
-  <meta name="description" content="Free, Private, In-Browser Utilities by Artheid Studio. QR Suite, Image OCR, Voice Suite, EXIF Privacy Shield, Live Currency Matrix, Image Compressor, and Password &amp; Hash Studio." />
-  <meta property="og:title" content="Kytix — Artheid Studio" />
-  <meta property="og:description" content="Free, Private, In-Browser Utilities." />
+  <meta name="description" content="100% client-side, zero-server privacy utility tools by Artheid Studio. Image to text OCR, QR generator, voice typing, image compressor, and more." />
+  <link rel="canonical" href="https://kytix.artheid.workers.dev/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kytix" />
+  <meta property="og:url" content="https://kytix.artheid.workers.dev/" />
+  <meta property="og:title" content="Kytix — Free, Private, In-Browser Utilities | Artheid Studio" />
+  <meta property="og:description" content="100% client-side, zero-server privacy utility tools by Artheid Studio. Image to text OCR, QR generator, voice typing, image compressor, and more." />
+  <meta property="og:image" content="https://kytix.artheid.workers.dev/assets/kytix-web.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kytix — Free, Private, In-Browser Utilities | Artheid Studio" />
+  <meta name="twitter:description" content="100% client-side, zero-server privacy utility tools by Artheid Studio. Image to text OCR, QR generator, voice typing, image compressor, and more." />
+  <meta name="twitter:image" content="https://kytix.artheid.workers.dev/assets/kytix-web.jpg" />
   <link rel="icon" type="image/jpeg" href="assets/kytix-web.jpg" />
   <link rel="apple-touch-icon" href="assets/kytix-web.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kytix",
+    "url": "https://kytix.artheid.workers.dev/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "description": "100% client-side, zero-server privacy utility tools by Artheid Studio. Image to text OCR, QR generator, voice typing, image compressor, and more.",
+    "author": {
+      "@type": "Organization",
+      "name": "Artheid Studio",
+      "email": "artheidstudio@gmail.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -55,7 +84,7 @@
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
       <a href="./index.html" class="flex items-center gap-3 whitespace-nowrap shrink-0">
         <span class="w-10 h-10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200 border border-neutral-200/50 dark:border-neutral-800/50 bg-[#d3e3fd] dark:bg-[#004a77] shrink-0">
-          <img src="assets/kytix-web.jpg" alt="Kytix Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <img src="assets/kytix-web.jpg" alt="Kytix Logo" class="w-10 h-10 rounded-2xl object-cover shadow-sm" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
           <span class="hidden h-full w-full items-center justify-center font-display text-sm font-bold text-[#0b57d0] dark:text-[#a8c7fa]">K</span>
         </span>
         <span class="font-display text-lg font-semibold tracking-tight text-[#1f1f1f] dark:text-[#e3e3e3]">
@@ -97,7 +126,7 @@
           Smart utilities that run inside your browser.
         </h1>
         <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
-          Seven client-side tools for QR codes, OCR, voice dictation, EXIF privacy, currency math, image compression, and cryptographic hashing.
+          100% client-side privacy tools for QR codes, image OCR, voice dictation, EXIF wiping, live currency rates, image compression, and cryptographic hashing.
         </p>
 
         <!-- Floating Google Search Pill -->
@@ -112,54 +141,247 @@
               class="h-full w-full bg-transparent text-sm text-[#1f1f1f] placeholder:text-[#747775] focus:outline-none dark:text-[#e3e3e3] dark:placeholder:text-[#8e918f]"
             />
             <kbd class="ml-2 hidden shrink-0 rounded-full border border-[#e0e3e7] bg-[#f8fafd] px-2.5 py-0.5 font-mono text-[11px] text-[#444746] sm:inline-block dark:border-[#333537] dark:bg-[#131314] dark:text-[#c4c7c5]">
-              / to focus
+              / focus · Esc clear
             </kbd>
           </div>
         </div>
 
         <!-- Material Design 3 Filter Chips -->
-        <div id="category-tabs" class="mt-6 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Tool categories"></div>
+        <div id="category-tabs" class="mt-6 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Tool categories">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-chip rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 bg-[#d3e3fd] text-[#041e49] dark:bg-[#004a77] dark:text-[#c2e7ff]">
+            All
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="utility" class="filter-chip rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 border border-[#e0e3e7] bg-white text-[#444746] hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]">
+            Utility
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="media" class="filter-chip rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 border border-[#e0e3e7] bg-white text-[#444746] hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]">
+            Media
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="speech" class="filter-chip rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 border border-[#e0e3e7] bg-white text-[#444746] hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]">
+            Speech
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="finance" class="filter-chip rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 border border-[#e0e3e7] bg-white text-[#444746] hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]">
+            Finance
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="security" class="filter-chip rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 border border-[#e0e3e7] bg-white text-[#444746] hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]">
+            Security
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Google Workspace Style Utility Grid -->
+    <!-- Google Workspace Style Statically Rendered Utility Grid -->
     <section id="tools-hub" class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between border-b border-[#e0e3e7] pb-4 dark:border-[#333537]">
         <h2 class="font-display text-sm font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
-          All Utilities
+          All In-Browser Utilities
         </h2>
         <p id="tool-count-label" class="font-mono text-xs tabular-nums text-[#444746] dark:text-[#c4c7c5]">
-          Loading...
+          7 utilities
         </p>
       </div>
 
-      <!-- Skeleton Loader -->
-      <div id="skeleton-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
-        <div class="rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
-          <div class="h-11 w-11 animate-pulse rounded-2xl bg-[#edf2fa] dark:bg-[#28292a]"></div>
-          <div class="mt-5 h-5 w-2/3 animate-pulse rounded-lg bg-[#edf2fa] dark:bg-[#28292a]"></div>
-          <div class="mt-3 h-4 w-full animate-pulse rounded bg-[#f8fafd] dark:bg-[#131314]"></div>
-          <div class="mt-2 h-4 w-4/5 animate-pulse rounded bg-[#f8fafd] dark:bg-[#131314]"></div>
-        </div>
-        <div class="rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
-          <div class="h-11 w-11 animate-pulse rounded-2xl bg-[#edf2fa] dark:bg-[#28292a]"></div>
-          <div class="mt-5 h-5 w-2/3 animate-pulse rounded-lg bg-[#edf2fa] dark:bg-[#28292a]"></div>
-          <div class="mt-3 h-4 w-full animate-pulse rounded bg-[#f8fafd] dark:bg-[#131314]"></div>
-          <div class="mt-2 h-4 w-4/5 animate-pulse rounded bg-[#f8fafd] dark:bg-[#131314]"></div>
-        </div>
-        <div class="rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
-          <div class="h-11 w-11 animate-pulse rounded-2xl bg-[#edf2fa] dark:bg-[#28292a]"></div>
-          <div class="mt-5 h-5 w-2/3 animate-pulse rounded-lg bg-[#edf2fa] dark:bg-[#28292a]"></div>
-          <div class="mt-3 h-4 w-full animate-pulse rounded bg-[#f8fafd] dark:bg-[#131314]"></div>
-          <div class="mt-2 h-4 w-4/5 animate-pulse rounded bg-[#f8fafd] dark:bg-[#131314]"></div>
-        </div>
+      <!-- 7 Statically Hardcoded Tool Cards for Instant Indexing -->
+      <div id="toolsGrid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Tool 1: QR & Barcode Suite -->
+        <a
+          href="tools/qr-code.html"
+          data-category="utility"
+          data-title="QR &amp; Barcode Suite"
+          data-keywords="qr code barcode generator scanner png custom colors webcam upload utility popular"
+          class="tool-card group flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4c7c5] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b57d0] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746] dark:focus-visible:outline-[#a8c7fa]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#d3e3fd]/70 text-[#0b57d0] transition-transform duration-150 group-hover:scale-105 dark:bg-[#004a77]/60 dark:text-[#a8c7fa]">
+                <i class="fa-solid fa-qrcode text-base" aria-hidden="true"></i>
+              </span>
+              <span class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">Utility · Popular</span>
+            </div>
+            <h3 class="mt-5 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              QR &amp; Barcode Suite
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
+              Generate high-resolution PNG QR codes with custom colors, or scan barcodes and QR codes locally via webcam or image upload.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] dark:text-[#a8c7fa]">
+            <span>Open tool</span>
+            <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <!-- Tool 2: Image to Text OCR -->
+        <a
+          href="tools/ocr.html"
+          data-category="media"
+          data-title="Image to Text OCR"
+          data-keywords="ocr image to text extractor tesseract english bengali screenshot converter media free"
+          class="tool-card group flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4c7c5] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b57d0] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746] dark:focus-visible:outline-[#a8c7fa]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#c2e7ff]/70 text-[#00639b] transition-transform duration-150 group-hover:scale-105 dark:bg-[#004a77]/60 dark:text-[#7fcfff]">
+                <i class="fa-solid fa-file-alt text-base" aria-hidden="true"></i>
+              </span>
+              <span class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">Media · Free</span>
+            </div>
+            <h3 class="mt-5 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Image to Text OCR
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
+              Extract editable text from images and screenshots in English and Bengali using browser-native Tesseract.js with zero uploads.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] dark:text-[#a8c7fa]">
+            <span>Open tool</span>
+            <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <!-- Tool 3: Voice Suite -->
+        <a
+          href="tools/voice.html"
+          data-category="speech"
+          data-title="Voice Suite"
+          data-keywords="voice typing speech to text dictation text to speech audio reader web speech api english bengali native"
+          class="tool-card group flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4c7c5] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b57d0] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746] dark:focus-visible:outline-[#a8c7fa]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#c4eed0]/70 text-[#146c2e] transition-transform duration-150 group-hover:scale-105 dark:bg-[#0f5223]/60 dark:text-[#a6f2b8]">
+                <i class="fa-solid fa-microphone-lines text-base" aria-hidden="true"></i>
+              </span>
+              <span class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">Speech · Native</span>
+            </div>
+            <h3 class="mt-5 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Voice Suite
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
+              Continuous speech-to-text voice typing in English and Bengali paired with a natural text-to-speech audio reader.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] dark:text-[#a8c7fa]">
+            <span>Open tool</span>
+            <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <!-- Tool 4: EXIF Privacy Shield -->
+        <a
+          href="tools/metadata.html"
+          data-category="security"
+          data-title="EXIF Privacy Shield"
+          data-keywords="exif metadata privacy shield strip wipe gps location camera openstreetmap canvas security"
+          class="tool-card group flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4c7c5] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b57d0] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746] dark:focus-visible:outline-[#a8c7fa]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#fce8e6]/80 text-[#b3261e] transition-transform duration-150 group-hover:scale-105 dark:bg-[#601410]/60 dark:text-[#f2b8b5]">
+                <i class="fa-solid fa-shield-halved text-base" aria-hidden="true"></i>
+              </span>
+              <span class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">Security · Security</span>
+            </div>
+            <h3 class="mt-5 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              EXIF Privacy Shield
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
+              Inspect hidden camera model, date, and GPS coordinates on photos, then wipe all EXIF tags cleanly via HTML5 Canvas.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] dark:text-[#a8c7fa]">
+            <span>Open tool</span>
+            <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <!-- Tool 5: Live Currency Matrix -->
+        <a
+          href="tools/currency.html"
+          data-category="finance"
+          data-title="Live Currency Matrix"
+          data-keywords="currency converter exchange rates matrix ecb frankfurter finance live api calculator"
+          class="tool-card group flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4c7c5] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b57d0] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746] dark:focus-visible:outline-[#a8c7fa]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#fef3c7]/80 text-[#92400e] transition-transform duration-150 group-hover:scale-105 dark:bg-[#5c3c00]/60 dark:text-[#fcd34d]">
+                <i class="fa-solid fa-coins text-base" aria-hidden="true"></i>
+              </span>
+              <span class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">Finance · Live API</span>
+            </div>
+            <h3 class="mt-5 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Live Currency Matrix
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
+              Convert global currencies with real-time European Central Bank reference rates, instant calculation, swap button, and rate table.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] dark:text-[#a8c7fa]">
+            <span>Open tool</span>
+            <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <!-- Tool 6: Smart Image Compressor -->
+        <a
+          href="tools/compressor.html"
+          data-category="media"
+          data-title="Smart Image Compressor"
+          data-keywords="image compressor resizer optimizer shrink webp jpg png quality dimension aspect ratio media new"
+          class="tool-card group flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4c7c5] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b57d0] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746] dark:focus-visible:outline-[#a8c7fa]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e8def8]/80 text-[#6750a4] transition-transform duration-150 group-hover:scale-105 dark:bg-[#4a4458]/70 dark:text-[#d0bcff]">
+                <i class="fa-solid fa-compress text-base" aria-hidden="true"></i>
+              </span>
+              <span class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">Media · New</span>
+            </div>
+            <h3 class="mt-5 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Smart Image Compressor
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
+              Compress images, resize dimensions with aspect ratio lock, compare before/after file sizes, and export as WebP, JPG, or PNG.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] dark:text-[#a8c7fa]">
+            <span>Open tool</span>
+            <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <!-- Tool 7: Password & Hash Studio -->
+        <a
+          href="tools/hasher.html"
+          data-category="security"
+          data-title="Password &amp; Hash Studio"
+          data-keywords="password generator strength meter hash sha256 sha512 md5 checksum webcrypto security"
+          class="tool-card group flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4c7c5] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b57d0] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746] dark:focus-visible:outline-[#a8c7fa]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#d3e3fd]/70 text-[#0b57d0] transition-transform duration-150 group-hover:scale-105 dark:bg-[#004a77]/60 dark:text-[#a8c7fa]">
+                <i class="fa-solid fa-key text-base" aria-hidden="true"></i>
+              </span>
+              <span class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">Security · WebCrypto</span>
+            </div>
+            <h3 class="mt-5 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Password &amp; Hash Studio
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
+              Generate strong random passwords with entropy metering, plus instant SHA-256, SHA-512, and MD5 hashes using Web Crypto.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] dark:text-[#a8c7fa]">
+            <span>Open tool</span>
+            <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>
+          </div>
+        </a>
       </div>
 
-      <!-- Tool Cards -->
-      <div id="tools-grid" class="mt-6 hidden grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-
       <!-- Empty Search State -->
-      <div id="empty-state" class="mt-8 hidden rounded-2xl border border-[#e0e3e7] bg-white p-10 text-center dark:border-[#333537] dark:bg-[#1e1f20]">
+      <div id="emptyState" class="mt-8 hidden rounded-2xl border border-[#e0e3e7] bg-white p-10 text-center dark:border-[#333537] dark:bg-[#1e1f20]">
         <i class="fa-solid fa-magnifying-glass text-xl text-[#747775] dark:text-[#8e918f]" aria-hidden="true"></i>
         <h3 class="mt-3 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
           No utilities match your search
@@ -190,9 +412,9 @@
         </div>
 
         <nav aria-label="Footer documentation" class="flex flex-wrap items-center gap-6 text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
-          <a href="./docs/about.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">About</a>
-          <a href="./docs/privacy.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Privacy</a>
-          <a href="./docs/terms.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Terms</a>
+          <a href="docs/about.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">About</a>
+          <a href="docs/privacy.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Privacy</a>
+          <a href="docs/terms.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Terms</a>
           <a href="https://support.artheid.workers.dev" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Support</a>
           <a href="mailto:artheidstudio@gmail.com" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">artheidstudio@gmail.com</a>
         </nav>
@@ -224,18 +446,22 @@
     (function () {
       'use strict';
 
-      var activeCategory = 'All';
+      var activeFilter = 'all';
       var searchQuery = '';
 
       var themeBtn = document.getElementById('theme-toggle-btn');
       var themeIcon = document.getElementById('theme-icon');
       var searchInput = document.getElementById('hub-search');
-      var tabsContainer = document.getElementById('category-tabs');
-      var skeletonGrid = document.getElementById('skeleton-grid');
-      var toolsGrid = document.getElementById('tools-grid');
-      var emptyState = document.getElementById('empty-state');
+      var filterChips = document.querySelectorAll('.filter-chip');
+      var toolCards = document.querySelectorAll('#toolsGrid .tool-card');
+      var emptyState = document.getElementById('emptyState');
       var countLabel = document.getElementById('tool-count-label');
       var resetBtn = document.getElementById('reset-filters-btn');
+
+      var ACTIVE_CHIP_CLASS =
+        'filter-chip rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 bg-[#d3e3fd] text-[#041e49] dark:bg-[#004a77] dark:text-[#c2e7ff]';
+      var INACTIVE_CHIP_CLASS =
+        'filter-chip rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 border border-[#e0e3e7] bg-white text-[#444746] hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]';
 
       document.getElementById('footer-year').textContent = String(new Date().getFullYear());
 
@@ -246,9 +472,85 @@
       syncThemeIcon();
 
       themeBtn.addEventListener('click', function () {
-        var isDark = window.KytixUI.toggleTheme();
+        var isDark = window.KytixUI
+          ? window.KytixUI.toggleTheme()
+          : (function () {
+              var nextDark = !document.documentElement.classList.contains('dark');
+              document.documentElement.classList.toggle('dark', nextDark);
+              try {
+                localStorage.setItem('kytix-theme', nextDark ? 'dark' : 'light');
+              } catch (e) {}
+              return nextDark;
+            })();
         syncThemeIcon();
-        window.KytixUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+        if (window.KytixUI) {
+          window.KytixUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+        }
+      });
+
+      function updateChipStates() {
+        filterChips.forEach(function (chip) {
+          var isSelected = chip.getAttribute('data-filter') === activeFilter;
+          chip.setAttribute('aria-selected', String(isSelected));
+          chip.className = isSelected ? ACTIVE_CHIP_CLASS : INACTIVE_CHIP_CLASS;
+        });
+      }
+
+      function applyFilters() {
+        var q = searchQuery.trim().toLowerCase();
+        var visibleCount = 0;
+
+        toolCards.forEach(function (card) {
+          var cat = (card.getAttribute('data-category') || '').toLowerCase();
+          var title = (card.getAttribute('data-title') || '').toLowerCase();
+          var keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+          var bodyText = (card.textContent || '').toLowerCase();
+
+          var matchesCat = activeFilter === 'all' || cat === activeFilter;
+          var matchesQuery =
+            !q ||
+            title.indexOf(q) !== -1 ||
+            keywords.indexOf(q) !== -1 ||
+            cat.indexOf(q) !== -1 ||
+            bodyText.indexOf(q) !== -1;
+
+          if (matchesCat && matchesQuery) {
+            card.classList.remove('hidden');
+            visibleCount += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        countLabel.textContent =
+          visibleCount + ' ' + (visibleCount === 1 ? 'utility' : 'utilities');
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter') || 'all';
+          updateChipStates();
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        applyFilters();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        activeFilter = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        updateChipStates();
+        applyFilters();
       });
 
       document.addEventListener('keydown', function (e) {
@@ -260,106 +562,12 @@
           if (searchInput.value) {
             searchInput.value = '';
             searchQuery = '';
-            renderTools();
+            applyFilters();
           } else {
             searchInput.blur();
           }
         }
       });
-
-      function renderTabs() {
-        tabsContainer.innerHTML = '';
-        window.KYTIX_CATEGORIES.forEach(function (cat) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', String(activeCategory === cat));
-          btn.textContent = cat;
-          btn.className =
-            'rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 ' +
-            (activeCategory === cat
-              ? 'bg-[#d3e3fd] text-[#041e49] dark:bg-[#004a77] dark:text-[#c2e7ff]'
-              : 'border border-[#e0e3e7] bg-white text-[#444746] hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]');
-          btn.addEventListener('click', function () {
-            activeCategory = cat;
-            renderTabs();
-            renderTools();
-          });
-          tabsContainer.appendChild(btn);
-        });
-      }
-
-      function renderTools() {
-        var q = searchQuery.trim().toLowerCase();
-        var filtered = window.KYTIX_TOOLS.filter(function (tool) {
-          var matchesCat = activeCategory === 'All' || tool.category === activeCategory;
-          var matchesQuery =
-            !q ||
-            tool.title.toLowerCase().indexOf(q) !== -1 ||
-            tool.desc.toLowerCase().indexOf(q) !== -1 ||
-            tool.category.toLowerCase().indexOf(q) !== -1 ||
-            tool.meta.toLowerCase().indexOf(q) !== -1;
-          return matchesCat && matchesQuery;
-        });
-
-        countLabel.textContent =
-          filtered.length + ' ' + (filtered.length === 1 ? 'utility' : 'utilities');
-
-        toolsGrid.innerHTML = '';
-        if (filtered.length === 0) {
-          toolsGrid.classList.add('hidden');
-          emptyState.classList.remove('hidden');
-          return;
-        }
-
-        emptyState.classList.add('hidden');
-        toolsGrid.classList.remove('hidden');
-
-        filtered.forEach(function (tool) {
-          var card = document.createElement('a');
-          card.href = tool.path;
-          card.className =
-            'group flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4c7c5] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b57d0] dark:border-[#333537] dark:bg-[#1e1f20] dark:hover:border-[#444746] dark:focus-visible:outline-[#a8c7fa]';
-
-          card.innerHTML =
-            '<div>' +
-              '<div class="flex items-center justify-between gap-3">' +
-                '<span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl ' + tool.tone + ' transition-transform duration-150 group-hover:scale-105">' +
-                  '<i class="' + tool.icon + ' text-base" aria-hidden="true"></i>' +
-                '</span>' +
-                '<span class="text-xs text-[#444746] dark:text-[#c4c7c5]">' + tool.category + ' · ' + tool.meta + '</span>' +
-              '</div>' +
-              '<h3 class="mt-5 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">' + tool.title + '</h3>' +
-              '<p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">' + tool.desc + '</p>' +
-            '</div>' +
-            '<div class="mt-6 flex items-center gap-1.5 text-xs font-medium text-[#0b57d0] dark:text-[#a8c7fa]">' +
-              '<span>Open tool</span>' +
-              '<i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"></i>' +
-            '</div>';
-
-          toolsGrid.appendChild(card);
-        });
-      }
-
-      searchInput.addEventListener('input', function (e) {
-        searchQuery = e.target.value;
-        renderTools();
-      });
-
-      resetBtn.addEventListener('click', function () {
-        activeCategory = 'All';
-        searchQuery = '';
-        searchInput.value = '';
-        renderTabs();
-        renderTools();
-      });
-
-      renderTabs();
-
-      setTimeout(function () {
-        skeletonGrid.classList.add('hidden');
-        renderTools();
-      }, 180);
     })();
   </script>
 </body>
