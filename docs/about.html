@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Artheid Studio — OmniKit</title>
-  <meta name="description" content="About Artheid Studio, the OmniKit mission, official support portal, and community channels." />
+  <title>About Artheid Studio — Kytix</title>
+  <meta name="description" content="About Artheid Studio, the Kytix mission, official support portal, and community channels." />
+  <link rel="icon" type="image/jpeg" href="../assets/kytix-web.jpg" />
+  <link rel="apple-touch-icon" href="../assets/kytix-web.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -27,7 +29,7 @@
   <script>
     (function () {
       try {
-        var s = localStorage.getItem('omnikit-theme');
+        var s = localStorage.getItem('kytix-theme') || localStorage.getItem('omnikit-theme');
         if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         }
@@ -39,11 +41,14 @@
 
   <header class="sticky top-0 z-40 border-b border-[#e0e3e7] bg-[#f8fafd]/90 backdrop-blur-md dark:border-[#333537] dark:bg-[#131314]/90">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <a href="../index.html" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#e3e3e3]">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#d3e3fd] text-sm text-[#0b57d0] dark:bg-[#004a77] dark:text-[#a8c7fa]">
-          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      <a href="../index.html" class="flex items-center gap-3 whitespace-nowrap shrink-0">
+        <span class="w-10 h-10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200 border border-neutral-200/50 dark:border-neutral-800/50 bg-[#d3e3fd] dark:bg-[#004a77] shrink-0">
+          <img src="../assets/kytix-web.jpg" alt="Kytix Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <span class="hidden h-full w-full items-center justify-center font-display text-sm font-bold text-[#0b57d0] dark:text-[#a8c7fa]">K</span>
         </span>
-        <span>OmniKit</span>
+        <span class="font-display text-lg font-semibold tracking-tight text-[#1f1f1f] dark:text-[#e3e3e3]">
+          Kytix <span class="hidden text-xs font-normal text-[#444746] sm:inline dark:text-[#c4c7c5]">by Artheid Studio</span>
+        </span>
       </a>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -83,7 +88,7 @@
         Focused browser utilities built around user privacy.
       </h1>
       <p class="mt-4 max-w-3xl text-base leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
-        <strong class="text-[#1f1f1f] dark:text-[#e3e3e3]">Artheid Studio</strong> is an independent software engineering studio building fast, clutter-free web applications. <strong class="text-[#1f1f1f] dark:text-[#e3e3e3]">OmniKit</strong> brings everyday utilities—OCR text extraction, QR workflows, voice dictation, EXIF metadata removal, and live currency math—directly into your browser without server uploads or tracking. Alongside OmniKit, our studio also maintains internal software projects such as <a href="https://pleyapp.artheid.workers.dev" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">PleyApp</a>.
+        <strong class="text-[#1f1f1f] dark:text-[#e3e3e3]">Artheid Studio</strong> is an independent software engineering studio building fast, clutter-free web applications. <strong class="text-[#1f1f1f] dark:text-[#e3e3e3]">Kytix</strong> brings seven everyday utilities—QR workflows, OCR text extraction, voice dictation, EXIF metadata removal, live currency math, smart image compression, and cryptographic hashing—directly into your browser without server uploads or tracking. Alongside Kytix, our studio also maintains internal software projects such as <a href="https://pleyapp.artheid.workers.dev" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">PleyApp</a>.
       </p>
     </section>
 
@@ -94,7 +99,7 @@
         </span>
         <h2 class="mt-4 font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Local Execution</h2>
         <p class="mt-2 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
-          Every utility runs inside your browser using native Web APIs and open-source client-side engines.
+          Every utility runs inside your browser using native Web APIs, HTML5 Canvas, Web Crypto, and open-source client-side engines.
         </p>
       </div>
 
@@ -127,7 +132,7 @@
             Artheid Studio Support
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
-            Have feedback, bug reports, or feature requests for OmniKit? Reach our official support portal or contact us directly by email.
+            Have feedback, bug reports, or feature requests for Kytix? Reach our official support portal or contact us directly by email.
           </p>
         </div>
         <div class="mt-6 flex flex-wrap gap-3">
@@ -182,7 +187,7 @@
 
   <footer class="mt-12 border-t border-[#e0e3e7] bg-white dark:border-[#333537] dark:bg-[#1e1f20]">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[#444746] sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-[#c4c7c5]">
-      <p>&copy; <span id="year-span"></span> Artheid Studio · OmniKit</p>
+      <p>&copy; <span id="year-span"></span> Artheid Studio · Kytix</p>
       <div class="flex flex-wrap items-center gap-5">
         <a href="./about.html" class="font-semibold text-[#0b57d0] dark:text-[#a8c7fa]">About</a>
         <a href="./privacy.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Privacy</a>
@@ -207,9 +212,9 @@
       }
       syncThemeIcon();
       themeBtn.addEventListener('click', function () {
-        var isDark = window.OmniKitUI.toggleTheme();
+        var isDark = window.KytixUI.toggleTheme();
         syncThemeIcon();
-        window.OmniKitUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+        window.KytixUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
       });
     })();
   </script>

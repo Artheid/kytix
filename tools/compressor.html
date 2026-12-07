@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Image Compressor &amp; Resizer — Kytix | Artheid Studio</title>
+  <meta name="description" content="Compress and resize images locally in your browser via HTML5 Canvas. Convert between WebP, JPG, and PNG with live before/after size comparison." />
+  <link rel="icon" type="image/jpeg" href="../assets/kytix-web.jpg" />
+  <link rel="apple-touch-icon" href="../assets/kytix-web.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('kytix-theme') || localStorage.getItem('omnikit-theme');
+        if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-[#f8fafd] font-sans text-[#1f1f1f] antialiased transition-colors duration-200 dark:bg-[#131314] dark:text-[#e3e3e3]">
+
+  <header class="sticky top-0 z-40 border-b border-[#e0e3e7] bg-[#f8fafd]/90 backdrop-blur-md dark:border-[#333537] dark:bg-[#131314]/90">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <a href="../index.html" class="flex items-center gap-3 whitespace-nowrap shrink-0">
+        <span class="w-10 h-10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200 border border-neutral-200/50 dark:border-neutral-800/50 bg-[#d3e3fd] dark:bg-[#004a77] shrink-0">
+          <img src="../assets/kytix-web.jpg" alt="Kytix Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <span class="hidden h-full w-full items-center justify-center font-display text-sm font-bold text-[#0b57d0] dark:text-[#a8c7fa]">K</span>
+        </span>
+        <span class="font-display text-lg font-semibold tracking-tight text-[#1f1f1f] dark:text-[#e3e3e3]">
+          Kytix <span class="hidden text-xs font-normal text-[#444746] sm:inline dark:text-[#c4c7c5]">by Artheid Studio</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://support.artheid.workers.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-[#444746] transition-colors hover:bg-[#e8edf5] hover:text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#c4c7c5] dark:hover:bg-[#1e1f20] dark:hover:text-[#e3e3e3]"
+        >
+          <i class="fa-regular fa-circle-question text-sm" aria-hidden="true"></i>
+          <span>Support</span>
+        </a>
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Toggle theme"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e0e3e7] bg-white text-[#444746] transition-colors hover:bg-[#edf2fa] dark:border-[#333537] dark:bg-[#1e1f20] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+        >
+          <i id="theme-icon" class="fa-solid fa-moon text-sm" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#444746] dark:text-[#c4c7c5]">
+      <a href="../index.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Home</a>
+      <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+      <a href="../index.html#tools-hub" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Tools</a>
+      <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+      <span class="font-medium text-[#1f1f1f] dark:text-[#e3e3e3]">Smart Image Compressor &amp; Resizer</span>
+    </nav>
+
+    <div class="mt-5 border-b border-[#e0e3e7] pb-6 dark:border-[#333537]">
+      <h1 class="font-display text-2xl font-semibold tracking-tight text-[#1f1f1f] sm:text-3xl dark:text-[#e3e3e3]">
+        Smart Image Compressor &amp; Resizer
+      </h1>
+      <p class="mt-1.5 text-sm text-[#444746] dark:text-[#c4c7c5]">
+        Optimize quality, scale dimensions with aspect ratio lock, and convert to WebP, JPG, or PNG inside your browser.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <!-- LEFT COLUMN: UPLOAD & CONTROLS -->
+      <div class="space-y-6">
+        <div
+          id="comp-dropzone"
+          class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#c4c7c5] bg-white p-8 text-center transition-colors hover:border-[#0b57d0] hover:bg-[#edf2fa]/40 dark:border-[#444746] dark:bg-[#1e1f20] dark:hover:border-[#a8c7fa] dark:hover:bg-[#28292a]/50"
+        >
+          <input id="comp-file-input" type="file" accept="image/*" class="hidden" />
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8def8]/80 text-[#6750a4] dark:bg-[#4a4458]/70 dark:text-[#d0bcff]">
+            <i class="fa-solid fa-cloud-arrow-up text-lg" aria-hidden="true"></i>
+          </span>
+          <p class="mt-4 text-sm font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+            Drop an image here or click to upload
+          </p>
+          <p class="mt-1 text-xs text-[#444746] dark:text-[#c4c7c5]">
+            PNG, JPG, WebP, GIF, BMP · 100% local HTML5 Canvas engine
+          </p>
+        </div>
+
+        <section class="rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Compression &amp; Resize Settings
+            </h2>
+            <button
+              id="reset-dims-btn"
+              type="button"
+              class="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#e0e3e7] px-3 text-xs font-medium text-[#444746] transition-colors hover:bg-[#edf2fa] disabled:opacity-40 dark:border-[#333537] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]"
+              disabled
+            >
+              <i class="fa-solid fa-rotate-left text-[11px]" aria-hidden="true"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <div class="mt-5 space-y-5">
+            <!-- Output Format Selector -->
+            <div>
+              <span class="block text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                Output Format
+              </span>
+              <div class="mt-2 inline-flex w-full rounded-full border border-[#e0e3e7] bg-[#f8fafd] p-1 dark:border-[#333537] dark:bg-[#131314]" role="group" aria-label="Output format">
+                <button type="button" data-format="image/webp" class="format-btn flex-1 rounded-full bg-[#d3e3fd] py-2 text-xs font-medium text-[#041e49] transition-all whitespace-nowrap dark:bg-[#004a77] dark:text-[#c2e7ff]">
+                  WebP
+                </button>
+                <button type="button" data-format="image/jpeg" class="format-btn flex-1 rounded-full py-2 text-xs font-medium text-[#444746] transition-all hover:bg-[#edf2fa] whitespace-nowrap dark:text-[#c4c7c5] dark:hover:bg-[#28292a]">
+                  JPG
+                </button>
+                <button type="button" data-format="image/png" class="format-btn flex-1 rounded-full py-2 text-xs font-medium text-[#444746] transition-all hover:bg-[#edf2fa] whitespace-nowrap dark:text-[#c4c7c5] dark:hover:bg-[#28292a]">
+                  PNG
+                </button>
+              </div>
+            </div>
+
+            <!-- Quality Slider -->
+            <div>
+              <div class="flex items-center justify-between text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                <label for="quality-slider">Compression Quality</label>
+                <span id="quality-val" class="font-mono font-semibold tabular-nums text-[#0b57d0] dark:text-[#a8c7fa]">82%</span>
+              </div>
+              <input
+                id="quality-slider"
+                type="range"
+                min="1"
+                max="100"
+                value="82"
+                class="mt-2 w-full accent-[#0b57d0] dark:accent-[#a8c7fa]"
+              />
+              <p id="quality-hint" class="mt-1 text-[11px] text-[#747775] dark:text-[#8e918f]">
+                Lower percentages reduce file size for WebP and JPG exports.
+              </p>
+            </div>
+
+            <!-- Dimension Sliders + Aspect Ratio Lock -->
+            <div class="space-y-4 border-t border-[#e0e3e7] pt-4 dark:border-[#333537]">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                  Output Dimensions
+                </span>
+                <button
+                  id="aspect-lock-btn"
+                  type="button"
+                  aria-pressed="true"
+                  class="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#d3e3fd] px-3 text-xs font-medium text-[#041e49] transition-colors whitespace-nowrap dark:bg-[#004a77] dark:text-[#c2e7ff]"
+                >
+                  <i id="aspect-lock-icon" class="fa-solid fa-lock text-[11px]" aria-hidden="true"></i>
+                  <span id="aspect-lock-label">Aspect Locked</span>
+                </button>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                  <label for="width-slider">Width</label>
+                  <span id="width-val" class="font-mono tabular-nums text-[#1f1f1f] dark:text-[#e3e3e3]">— px</span>
+                </div>
+                <input
+                  id="width-slider"
+                  type="range"
+                  min="16"
+                  max="4096"
+                  value="1200"
+                  disabled
+                  class="mt-2 w-full accent-[#0b57d0] disabled:opacity-40 dark:accent-[#a8c7fa]"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs font-medium text-[#444746] dark:text-[#c4c7c5]">
+                  <label for="height-slider">Height</label>
+                  <span id="height-val" class="font-mono tabular-nums text-[#1f1f1f] dark:text-[#e3e3e3]">— px</span>
+                </div>
+                <input
+                  id="height-slider"
+                  type="range"
+                  min="16"
+                  max="4096"
+                  value="800"
+                  disabled
+                  class="mt-2 w-full accent-[#0b57d0] disabled:opacity-40 dark:accent-[#a8c7fa]"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE COMPARISON & PREVIEW -->
+      <div class="flex flex-col justify-between rounded-2xl border border-[#e0e3e7] bg-white p-6 dark:border-[#333537] dark:bg-[#1e1f20]">
+        <div>
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">
+                Live Output Preview
+              </h2>
+              <p id="comp-filename" class="mt-0.5 truncate font-mono text-xs text-[#444746] dark:text-[#c4c7c5]">
+                No image loaded
+              </p>
+            </div>
+            <span id="savings-label" class="hidden font-mono text-xs font-semibold tabular-nums text-[#146c2e] dark:text-[#a6f2b8]"></span>
+          </div>
+
+          <!-- Before / After Size Comparison Bar -->
+          <div class="mt-4 rounded-xl border border-[#e0e3e7] bg-[#f8fafd] px-4 py-3 dark:border-[#333537] dark:bg-[#131314]">
+            <p id="size-comparison-text" class="font-mono text-xs font-medium tabular-nums text-[#1f1f1f] dark:text-[#e3e3e3]">
+              Original: — &rarr; Compressed: —
+            </p>
+            <p id="dim-comparison-text" class="mt-1 font-mono text-[11px] tabular-nums text-[#444746] dark:text-[#c4c7c5]">
+              Dimensions: Upload an image to begin optimizing.
+            </p>
+          </div>
+
+          <!-- Preview Canvas / Image Box -->
+          <div class="mt-5 flex min-h-[260px] items-center justify-center overflow-hidden rounded-2xl border border-[#e0e3e7] bg-[#f8fafd] p-4 dark:border-[#333537] dark:bg-[#131314]">
+            <img id="comp-preview-img" src="" alt="Compressed image preview" class="hidden max-h-72 w-full rounded-xl object-contain" />
+            <div id="comp-empty-state" class="text-center">
+              <i class="fa-regular fa-image text-3xl text-[#c4c7c5] dark:text-[#444746]" aria-hidden="true"></i>
+              <p class="mt-2 text-xs text-[#444746] dark:text-[#c4c7c5]">
+                Compressed output preview will render here automatically.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="comp-download-btn"
+          type="button"
+          disabled
+          class="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0b57d0] px-5 text-sm font-medium text-white transition-colors hover:bg-[#0842a0] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#a8c7fa] dark:text-[#062e6f] dark:hover:bg-[#8ab4f8]"
+        >
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          <span>Download Compressed Image</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t border-[#e0e3e7] bg-white dark:border-[#333537] dark:bg-[#1e1f20]">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[#444746] sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-[#c4c7c5]">
+      <p>&copy; <span id="year-span"></span> Artheid Studio · Kytix</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="../docs/about.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">About</a>
+        <a href="../docs/privacy.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Privacy</a>
+        <a href="../docs/terms.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Terms</a>
+        <a href="https://support.artheid.workers.dev" target="_blank" rel="noopener noreferrer" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Support</a>
+        <a href="mailto:artheidstudio@gmail.com" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">artheidstudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/tools-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('year-span').textContent = String(new Date().getFullYear());
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      function syncThemeIcon() {
+        themeIcon.className = document.documentElement.classList.contains('dark')
+          ? 'fa-solid fa-sun text-sm'
+          : 'fa-solid fa-moon text-sm';
+      }
+      syncThemeIcon();
+      themeBtn.addEventListener('click', function () {
+        var isDark = window.KytixUI.toggleTheme();
+        syncThemeIcon();
+        window.KytixUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+      });
+
+      var dropzone = document.getElementById('comp-dropzone');
+      var fileInput = document.getElementById('comp-file-input');
+      var formatBtns = document.querySelectorAll('.format-btn');
+      var qualitySlider = document.getElementById('quality-slider');
+      var qualityVal = document.getElementById('quality-val');
+      var qualityHint = document.getElementById('quality-hint');
+      var aspectLockBtn = document.getElementById('aspect-lock-btn');
+      var aspectLockIcon = document.getElementById('aspect-lock-icon');
+      var aspectLockLabel = document.getElementById('aspect-lock-label');
+      var widthSlider = document.getElementById('width-slider');
+      var heightSlider = document.getElementById('height-slider');
+      var widthVal = document.getElementById('width-val');
+      var heightVal = document.getElementById('height-val');
+      var resetDimsBtn = document.getElementById('reset-dims-btn');
+      var filenameEl = document.getElementById('comp-filename');
+      var savingsLabel = document.getElementById('savings-label');
+      var sizeComparisonEl = document.getElementById('size-comparison-text');
+      var dimComparisonEl = document.getElementById('dim-comparison-text');
+      var previewImg = document.getElementById('comp-preview-img');
+      var emptyState = document.getElementById('comp-empty-state');
+      var downloadBtn = document.getElementById('comp-download-btn');
+
+      var sourceImg = null;
+      var sourceFile = null;
+      var naturalWidth = 0;
+      var naturalHeight = 0;
+      var aspectRatio = 1;
+      var isAspectLocked = true;
+      var outputFormat = 'image/webp';
+      var currentBlob = null;
+      var currentObjectUrl = null;
+      var renderTimer = null;
+
+      function formatBytes(bytes) {
+        if (!bytes && bytes !== 0) return '—';
+        if (bytes < 1024) return bytes + ' B';
+        var kb = bytes / 1024;
+        if (kb < 1024) return Math.round(kb) + ' KB';
+        return (kb / 1024).toFixed(2) + ' MB';
+      }
+
+      function getExtension(mime) {
+        if (mime === 'image/jpeg') return 'jpg';
+        if (mime === 'image/png') return 'png';
+        return 'webp';
+      }
+
+      function updateFormatButtons() {
+        formatBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-format') === outputFormat;
+          btn.className =
+            'format-btn flex-1 rounded-full py-2 text-xs font-medium transition-all whitespace-nowrap ' +
+            (active
+              ? 'bg-[#d3e3fd] text-[#041e49] dark:bg-[#004a77] dark:text-[#c2e7ff]'
+              : 'text-[#444746] hover:bg-[#edf2fa] dark:text-[#c4c7c5] dark:hover:bg-[#28292a]');
+        });
+        qualityHint.textContent =
+          outputFormat === 'image/png'
+            ? 'PNG uses lossless compression; resize dimensions to reduce PNG file size.'
+            : 'Lower percentages reduce file size for WebP and JPG exports.';
+      }
+
+      function scheduleCompress() {
+        if (!sourceImg) return;
+        if (renderTimer) clearTimeout(renderTimer);
+        renderTimer = setTimeout(runCompression, 60);
+      }
+
+      function runCompression() {
+        if (!sourceImg || !sourceFile) return;
+
+        var targetW = Math.max(16, parseInt(widthSlider.value, 10) || naturalWidth);
+        var targetH = Math.max(16, parseInt(heightSlider.value, 10) || naturalHeight);
+        var quality = Math.min(1, Math.max(0.01, parseInt(qualitySlider.value, 10) / 100));
+
+        var canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        var ctx = canvas.getContext('2d');
+
+        // Fill white canvas before drawing JPEG so alpha transparency never turns black
+        if (outputFormat === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetW, targetH);
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(sourceImg, 0, 0, targetW, targetH);
+
+        canvas.toBlob(
+          function (blob) {
+            if (!blob) {
+              window.KytixUI.showToast('Unable to process image in this format', 'error');
+              return;
+            }
+            currentBlob = blob;
+            if (currentObjectUrl) {
+              URL.revokeObjectURL(currentObjectUrl);
+            }
+            currentObjectUrl = URL.createObjectURL(blob);
+            previewImg.src = currentObjectUrl;
+            previewImg.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            downloadBtn.disabled = false;
+
+            var origBytes = sourceFile.size;
+            var newBytes = blob.size;
+            sizeComparisonEl.textContent =
+              'Original: ' + formatBytes(origBytes) + ' \u2192 Compressed: ' + formatBytes(newBytes);
+            dimComparisonEl.textContent =
+              'Dimensions: ' + naturalWidth + ' \u00d7 ' + naturalHeight + ' px \u2192 ' +
+              targetW + ' \u00d7 ' + targetH + ' px (' + getExtension(outputFormat).toUpperCase() + ')';
+
+            var deltaPct = Math.round(((origBytes - newBytes) / origBytes) * 100);
+            savingsLabel.classList.remove('hidden');
+            if (deltaPct >= 0) {
+              savingsLabel.textContent = '-' + deltaPct + '% saved';
+              savingsLabel.className = 'font-mono text-xs font-semibold tabular-nums text-[#146c2e] dark:text-[#a6f2b8]';
+            } else {
+              savingsLabel.textContent = '+' + Math.abs(deltaPct) + '% larger';
+              savingsLabel.className = 'font-mono text-xs font-semibold tabular-nums text-[#92400e] dark:text-[#fcd34d]';
+            }
+          },
+          outputFormat,
+          quality
+        );
+      }
+
+      function loadImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          window.KytixUI.showToast('Please choose a valid image file', 'error');
+          return;
+        }
+        sourceFile = file;
+        filenameEl.textContent = file.name;
+
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            sourceImg = img;
+            naturalWidth = img.naturalWidth;
+            naturalHeight = img.naturalHeight;
+            aspectRatio = naturalWidth / Math.max(1, naturalHeight);
+
+            var maxW = Math.max(naturalWidth, 4096);
+            var maxH = Math.max(naturalHeight, 4096);
+            widthSlider.max = String(maxW);
+            heightSlider.max = String(maxH);
+            widthSlider.value = String(naturalWidth);
+            heightSlider.value = String(naturalHeight);
+            widthSlider.disabled = false;
+            heightSlider.disabled = false;
+            resetDimsBtn.disabled = false;
+
+            widthVal.textContent = naturalWidth + ' px';
+            heightVal.textContent = naturalHeight + ' px';
+
+            runCompression();
+            window.KytixUI.showToast('Image loaded for optimization', 'info');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      dropzone.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+        e.target.value = '';
+      });
+      dropzone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        dropzone.classList.add('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+      });
+      dropzone.addEventListener('dragleave', function () {
+        dropzone.classList.remove('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+      });
+      dropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropzone.classList.remove('border-[#0b57d0]', 'dark:border-[#a8c7fa]');
+        if (e.dataTransfer && e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]);
+      });
+
+      formatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          outputFormat = btn.getAttribute('data-format');
+          updateFormatButtons();
+          scheduleCompress();
+        });
+      });
+
+      qualitySlider.addEventListener('input', function () {
+        qualityVal.textContent = qualitySlider.value + '%';
+        scheduleCompress();
+      });
+
+      aspectLockBtn.addEventListener('click', function () {
+        isAspectLocked = !isAspectLocked;
+        aspectLockBtn.setAttribute('aria-pressed', String(isAspectLocked));
+        if (isAspectLocked) {
+          aspectLockBtn.className =
+            'inline-flex h-8 items-center gap-1.5 rounded-full bg-[#d3e3fd] px-3 text-xs font-medium text-[#041e49] transition-colors whitespace-nowrap dark:bg-[#004a77] dark:text-[#c2e7ff]';
+          aspectLockIcon.className = 'fa-solid fa-lock text-[11px]';
+          aspectLockLabel.textContent = 'Aspect Locked';
+          if (sourceImg) {
+            var syncedH = Math.max(16, Math.round(parseInt(widthSlider.value, 10) / aspectRatio));
+            heightSlider.value = String(syncedH);
+            heightVal.textContent = syncedH + ' px';
+            scheduleCompress();
+          }
+        } else {
+          aspectLockBtn.className =
+            'inline-flex h-8 items-center gap-1.5 rounded-full border border-[#e0e3e7] bg-white px-3 text-xs font-medium text-[#444746] transition-colors whitespace-nowrap dark:border-[#333537] dark:bg-[#131314] dark:text-[#c4c7c5]';
+          aspectLockIcon.className = 'fa-solid fa-lock-open text-[11px]';
+          aspectLockLabel.textContent = 'Unlocked';
+        }
+      });
+
+      widthSlider.addEventListener('input', function () {
+        var w = parseInt(widthSlider.value, 10);
+        widthVal.textContent = w + ' px';
+        if (isAspectLocked && sourceImg) {
+          var h = Math.max(16, Math.round(w / aspectRatio));
+          heightSlider.value = String(Math.min(parseInt(heightSlider.max, 10), h));
+          heightVal.textContent = heightSlider.value + ' px';
+        }
+        scheduleCompress();
+      });
+
+      heightSlider.addEventListener('input', function () {
+        var h = parseInt(heightSlider.value, 10);
+        heightVal.textContent = h + ' px';
+        if (isAspectLocked && sourceImg) {
+          var w = Math.max(16, Math.round(h * aspectRatio));
+          widthSlider.value = String(Math.min(parseInt(widthSlider.max, 10), w));
+          widthVal.textContent = widthSlider.value + ' px';
+        }
+        scheduleCompress();
+      });
+
+      resetDimsBtn.addEventListener('click', function () {
+        if (!sourceImg) return;
+        widthSlider.value = String(naturalWidth);
+        heightSlider.value = String(naturalHeight);
+        widthVal.textContent = naturalWidth + ' px';
+        heightVal.textContent = naturalHeight + ' px';
+        qualitySlider.value = '82';
+        qualityVal.textContent = '82%';
+        runCompression();
+        window.KytixUI.showToast('Dimensions reset to original', 'info');
+      });
+
+      downloadBtn.addEventListener('click', function () {
+        if (!currentBlob || !sourceFile) return;
+        var baseName = sourceFile.name.replace(/\.[^.]+$/, '');
+        var ext = getExtension(outputFormat);
+        var url = URL.createObjectURL(currentBlob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = baseName + '-kytix.' + ext;
+        a.click();
+        URL.revokeObjectURL(url);
+        window.KytixUI.showToast('File ready', 'success');
+      });
+
+      updateFormatButtons();
+    })();
+  </script>
+</body>
+</html>

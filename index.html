@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="WBSL7KIic5KXrhrd8LZB7NhTMVi6BgHPSyepPGnutsI" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniKit — Free, Private, In-Browser Utilities | Artheid Studio</title>
-  <meta name="description" content="Free, Private, In-Browser Utilities by Artheid Studio. QR Suite, Image OCR, Voice Typing, EXIF Privacy Shield, and Currency Matrix." />
-  <meta property="og:title" content="OmniKit — Artheid Studio" />
+  <title>Kytix — Free, Private, In-Browser Utilities | Artheid Studio</title>
+  <meta name="description" content="Free, Private, In-Browser Utilities by Artheid Studio. QR Suite, Image OCR, Voice Suite, EXIF Privacy Shield, Live Currency Matrix, Image Compressor, and Password &amp; Hash Studio." />
+  <meta property="og:title" content="Kytix — Artheid Studio" />
   <meta property="og:description" content="Free, Private, In-Browser Utilities." />
   <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="assets/kytix-web.jpg" />
+  <link rel="apple-touch-icon" href="assets/kytix-web.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -37,7 +39,7 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('omnikit-theme');
+        var saved = localStorage.getItem('kytix-theme') || localStorage.getItem('omnikit-theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (saved === 'dark' || (!saved && prefersDark)) {
           document.documentElement.classList.add('dark');
@@ -48,14 +50,17 @@
 </head>
 <body class="flex min-h-screen flex-col bg-[#f8fafd] font-sans text-[#1f1f1f] antialiased transition-colors duration-200 dark:bg-[#131314] dark:text-[#e3e3e3]">
 
-  <!-- Minimalist Google Workspace Header -->
+  <!-- Sticky Google Workspace Navigation Bar -->
   <header class="sticky top-0 z-40 border-b border-[#e0e3e7] bg-[#f8fafd]/90 backdrop-blur-md dark:border-[#333537] dark:bg-[#131314]/90">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <a href="./index.html" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#e3e3e3]">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#d3e3fd] text-sm text-[#0b57d0] dark:bg-[#004a77] dark:text-[#a8c7fa]">
-          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      <a href="./index.html" class="flex items-center gap-3 whitespace-nowrap shrink-0">
+        <span class="w-10 h-10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200 border border-neutral-200/50 dark:border-neutral-800/50 bg-[#d3e3fd] dark:bg-[#004a77] shrink-0">
+          <img src="assets/kytix-web.jpg" alt="Kytix Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <span class="hidden h-full w-full items-center justify-center font-display text-sm font-bold text-[#0b57d0] dark:text-[#a8c7fa]">K</span>
         </span>
-        <span>OmniKit</span>
+        <span class="font-display text-lg font-semibold tracking-tight text-[#1f1f1f] dark:text-[#e3e3e3]">
+          Kytix <span class="hidden text-xs font-normal text-[#444746] sm:inline dark:text-[#c4c7c5]">by Artheid Studio</span>
+        </span>
       </a>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -82,7 +87,7 @@
   </header>
 
   <main class="flex-1">
-    <!-- Hero with Google Floating Pill Search Bar & M3 Chips -->
+    <!-- Hero with Floating Google Pill Search Bar & Material 3 Filter Chips -->
     <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 sm:pt-20 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <p class="text-xs font-medium tracking-wide text-[#444746] dark:text-[#c4c7c5]">
@@ -92,7 +97,7 @@
           Smart utilities that run inside your browser.
         </h1>
         <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#444746] dark:text-[#c4c7c5]">
-          Instant tools for QR scanning, OCR, speech, EXIF scrubbing, and currency conversion—with zero server uploads.
+          Seven client-side tools for QR codes, OCR, voice dictation, EXIF privacy, currency math, image compression, and cryptographic hashing.
         </p>
 
         <!-- Floating Google Search Pill -->
@@ -103,11 +108,11 @@
             <input
               id="hub-search"
               type="search"
-              placeholder="Search tools (QR, OCR, Voice, EXIF, Currency)..."
+              placeholder="Search tools (QR, OCR, Voice, EXIF, Currency, Compressor, Hash)..."
               class="h-full w-full bg-transparent text-sm text-[#1f1f1f] placeholder:text-[#747775] focus:outline-none dark:text-[#e3e3e3] dark:placeholder:text-[#8e918f]"
             />
             <kbd class="ml-2 hidden shrink-0 rounded-full border border-[#e0e3e7] bg-[#f8fafd] px-2.5 py-0.5 font-mono text-[11px] text-[#444746] sm:inline-block dark:border-[#333537] dark:bg-[#131314] dark:text-[#c4c7c5]">
-              / to search
+              / to focus
             </kbd>
           </div>
         </div>
@@ -178,7 +183,7 @@
     <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
         <div>
-          <p class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">OmniKit</p>
+          <p class="font-display text-base font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Kytix</p>
           <p class="mt-1 text-xs text-[#444746] dark:text-[#c4c7c5]">
             Artheid Studio · Free, Private, In-Browser Utilities
           </p>
@@ -241,9 +246,9 @@
       syncThemeIcon();
 
       themeBtn.addEventListener('click', function () {
-        var isDark = window.OmniKitUI.toggleTheme();
+        var isDark = window.KytixUI.toggleTheme();
         syncThemeIcon();
-        window.OmniKitUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+        window.KytixUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
       });
 
       document.addEventListener('keydown', function (e) {
@@ -264,7 +269,7 @@
 
       function renderTabs() {
         tabsContainer.innerHTML = '';
-        window.OMNIKIT_CATEGORIES.forEach(function (cat) {
+        window.KYTIX_CATEGORIES.forEach(function (cat) {
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.setAttribute('role', 'tab');
@@ -286,7 +291,7 @@
 
       function renderTools() {
         var q = searchQuery.trim().toLowerCase();
-        var filtered = window.OMNIKIT_TOOLS.filter(function (tool) {
+        var filtered = window.KYTIX_TOOLS.filter(function (tool) {
           var matchesCat = activeCategory === 'All' || tool.category === activeCategory;
           var matchesQuery =
             !q ||
@@ -354,7 +359,7 @@
       setTimeout(function () {
         skeletonGrid.classList.add('hidden');
         renderTools();
-      }, 200);
+      }, 180);
     })();
   </script>
 </body>

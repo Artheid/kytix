@@ -25,6 +25,11 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          const assetsDir = path.resolve(__dirname, 'assets');
+          const distRootAssetsDir = path.resolve(distDir, 'assets');
+          if (fs.existsSync(distDir) && fs.existsSync(assetsDir)) {
+            fs.cpSync(assetsDir, distRootAssetsDir, {recursive: true, force: true});
+          }
           const jsDir = path.resolve(__dirname, 'js');
           const distJsDir = path.resolve(distDir, 'js');
           if (fs.existsSync(distDir) && fs.existsSync(jsDir)) {
@@ -42,6 +47,8 @@ export default defineConfig(() => {
           voice: path.resolve(__dirname, 'tools/voice.html'),
           metadata: path.resolve(__dirname, 'tools/metadata.html'),
           currency: path.resolve(__dirname, 'tools/currency.html'),
+          compressor: path.resolve(__dirname, 'tools/compressor.html'),
+          hasher: path.resolve(__dirname, 'tools/hasher.html'),
           privacy: path.resolve(__dirname, 'docs/privacy.html'),
           terms: path.resolve(__dirname, 'docs/terms.html'),
           about: path.resolve(__dirname, 'docs/about.html'),

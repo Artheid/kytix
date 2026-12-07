@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QR &amp; Barcode Suite — OmniKit | Artheid Studio</title>
+  <title>QR &amp; Barcode Suite — Kytix | Artheid Studio</title>
   <meta name="description" content="Generate custom PNG QR codes in real time or scan QR codes locally via camera and image upload." />
+  <link rel="icon" type="image/jpeg" href="../assets/kytix-web.jpg" />
+  <link rel="apple-touch-icon" href="../assets/kytix-web.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -27,7 +29,7 @@
   <script>
     (function () {
       try {
-        var s = localStorage.getItem('omnikit-theme');
+        var s = localStorage.getItem('kytix-theme') || localStorage.getItem('omnikit-theme');
         if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         }
@@ -39,11 +41,14 @@
 
   <header class="sticky top-0 z-40 border-b border-[#e0e3e7] bg-[#f8fafd]/90 backdrop-blur-md dark:border-[#333537] dark:bg-[#131314]/90">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <a href="../index.html" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#e3e3e3]">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#d3e3fd] text-sm text-[#0b57d0] dark:bg-[#004a77] dark:text-[#a8c7fa]">
-          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      <a href="../index.html" class="flex items-center gap-3 whitespace-nowrap shrink-0">
+        <span class="w-10 h-10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200 border border-neutral-200/50 dark:border-neutral-800/50 bg-[#d3e3fd] dark:bg-[#004a77] shrink-0">
+          <img src="../assets/kytix-web.jpg" alt="Kytix Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <span class="hidden h-full w-full items-center justify-center font-display text-sm font-bold text-[#0b57d0] dark:text-[#a8c7fa]">K</span>
         </span>
-        <span>OmniKit</span>
+        <span class="font-display text-lg font-semibold tracking-tight text-[#1f1f1f] dark:text-[#e3e3e3]">
+          Kytix <span class="hidden text-xs font-normal text-[#444746] sm:inline dark:text-[#c4c7c5]">by Artheid Studio</span>
+        </span>
       </a>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -280,7 +285,7 @@
 
   <footer class="mt-12 border-t border-[#e0e3e7] bg-white dark:border-[#333537] dark:bg-[#1e1f20]">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[#444746] sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-[#c4c7c5]">
-      <p>&copy; <span id="year-span"></span> Artheid Studio · OmniKit</p>
+      <p>&copy; <span id="year-span"></span> Artheid Studio · Kytix</p>
       <div class="flex flex-wrap items-center gap-5">
         <a href="../docs/about.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">About</a>
         <a href="../docs/privacy.html" class="hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">Privacy</a>
@@ -309,9 +314,9 @@
       }
       syncThemeIcon();
       themeBtn.addEventListener('click', function () {
-        var isDark = window.OmniKitUI.toggleTheme();
+        var isDark = window.KytixUI.toggleTheme();
         syncThemeIcon();
-        window.OmniKitUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+        window.KytixUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
       });
 
       var tabGenBtn = document.getElementById('tab-gen-btn');
@@ -386,7 +391,7 @@
       downloadBtn.addEventListener('click', function () {
         var text = qrInput.value.trim();
         if (!text) {
-          window.OmniKitUI.showToast('Enter text or URL before downloading', 'error');
+          window.KytixUI.showToast('Enter text or URL before downloading', 'error');
           return;
         }
         var size = Number(qrSize.value) || 512;
@@ -405,26 +410,26 @@
           var img = offscreen.querySelector('img');
           var dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
           if (!dataUrl) {
-            window.OmniKitUI.showToast('Could not export PNG file', 'error');
+            window.KytixUI.showToast('Could not export PNG file', 'error');
             return;
           }
           var a = document.createElement('a');
           a.href = dataUrl;
-          a.download = 'omnikit-qr-' + size + 'px.png';
+          a.download = 'kytix-qr-' + size + 'px.png';
           a.click();
-          window.OmniKitUI.showToast('File ready', 'success');
+          window.KytixUI.showToast('File ready', 'success');
         }, 40);
       });
 
       copyTextBtn.addEventListener('click', function () {
         if (!qrInput.value.trim()) {
-          window.OmniKitUI.showToast('Nothing to copy', 'info');
+          window.KytixUI.showToast('Nothing to copy', 'info');
           return;
         }
         navigator.clipboard.writeText(qrInput.value).then(function () {
-          window.OmniKitUI.showToast('Copied to clipboard', 'success');
+          window.KytixUI.showToast('Copied to clipboard', 'success');
         }).catch(function () {
-          window.OmniKitUI.showToast('Clipboard access denied', 'error');
+          window.KytixUI.showToast('Clipboard access denied', 'error');
         });
       });
 
@@ -465,12 +470,12 @@
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(decodedText).then(function () {
-            window.OmniKitUI.showToast('Copied to clipboard', 'success');
+            window.KytixUI.showToast('Copied to clipboard', 'success');
           }).catch(function () {
-            window.OmniKitUI.showToast('QR code decoded', 'success');
+            window.KytixUI.showToast('QR code decoded', 'success');
           });
         } else {
-          window.OmniKitUI.showToast('QR code decoded', 'success');
+          window.KytixUI.showToast('QR code decoded', 'success');
         }
       }
 
@@ -504,7 +509,7 @@
               : 'Camera unavailable (' + (permErr && permErr.message ? permErr.message : 'blocked') + '). Use the image scanner fallback.';
           showCameraError(reason);
           camStatus.textContent = 'Camera unavailable.';
-          window.OmniKitUI.showToast('Camera access unavailable', 'error');
+          window.KytixUI.showToast('Camera access unavailable', 'error');
           return;
         }
 
@@ -553,7 +558,7 @@
           } catch (fallbackErr) {
             showCameraError('Unable to open video stream. Use the image file scanner on the right.');
             camStatus.textContent = 'Camera start failed.';
-            window.OmniKitUI.showToast('Could not start camera', 'error');
+            window.KytixUI.showToast('Could not start camera', 'error');
           }
         }
       }
@@ -589,7 +594,7 @@
         if (isScanning) {
           stopCamera().then(startCamera);
         } else {
-          window.OmniKitUI.showToast('Camera preference switched', 'info');
+          window.KytixUI.showToast('Camera preference switched', 'info');
         }
       });
 
@@ -604,7 +609,7 @@
               handleDecodedText(decodedText);
             })
             .catch(function () {
-              window.OmniKitUI.showToast('No QR code detected in image', 'error');
+              window.KytixUI.showToast('No QR code detected in image', 'error');
             });
         };
         if (isScanning) {
@@ -635,9 +640,9 @@
       scanCopyBtn.addEventListener('click', function () {
         if (!scanOutput.value) return;
         navigator.clipboard.writeText(scanOutput.value).then(function () {
-          window.OmniKitUI.showToast('Copied to clipboard', 'success');
+          window.KytixUI.showToast('Copied to clipboard', 'success');
         }).catch(function () {
-          window.OmniKitUI.showToast('Clipboard access denied', 'error');
+          window.KytixUI.showToast('Clipboard access denied', 'error');
         });
       });
     })();

@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — OmniKit | Artheid Studio</title>
-  <meta name="description" content="OmniKit Privacy Policy by Artheid Studio highlighting 100% client-side execution and zero server storage." />
+  <title>Privacy Policy — Kytix | Artheid Studio</title>
+  <meta name="description" content="Kytix Privacy Policy by Artheid Studio highlighting 100% client-side execution and zero server storage." />
+  <link rel="icon" type="image/jpeg" href="../assets/kytix-web.jpg" />
+  <link rel="apple-touch-icon" href="../assets/kytix-web.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -27,7 +29,7 @@
   <script>
     (function () {
       try {
-        var s = localStorage.getItem('omnikit-theme');
+        var s = localStorage.getItem('kytix-theme') || localStorage.getItem('omnikit-theme');
         if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         }
@@ -39,11 +41,14 @@
 
   <header class="sticky top-0 z-40 border-b border-[#e0e3e7] bg-[#f8fafd]/90 backdrop-blur-md dark:border-[#333537] dark:bg-[#131314]/90">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <a href="../index.html" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#1f1f1f] whitespace-nowrap shrink-0 dark:text-[#e3e3e3]">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#d3e3fd] text-sm text-[#0b57d0] dark:bg-[#004a77] dark:text-[#a8c7fa]">
-          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      <a href="../index.html" class="flex items-center gap-3 whitespace-nowrap shrink-0">
+        <span class="w-10 h-10 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200 border border-neutral-200/50 dark:border-neutral-800/50 bg-[#d3e3fd] dark:bg-[#004a77] shrink-0">
+          <img src="../assets/kytix-web.jpg" alt="Kytix Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <span class="hidden h-full w-full items-center justify-center font-display text-sm font-bold text-[#0b57d0] dark:text-[#a8c7fa]">K</span>
         </span>
-        <span>OmniKit</span>
+        <span class="font-display text-lg font-semibold tracking-tight text-[#1f1f1f] dark:text-[#e3e3e3]">
+          Kytix <span class="hidden text-xs font-normal text-[#444746] sm:inline dark:text-[#c4c7c5]">by Artheid Studio</span>
+        </span>
       </a>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -84,7 +89,7 @@
           Privacy Policy
         </h1>
         <p class="mt-2 font-mono text-xs text-[#747775] dark:text-[#8e918f]">
-          Effective Date: December 2026 · OmniKit by Artheid Studio
+          Effective Date: December 2026 · Kytix by Artheid Studio
         </p>
       </header>
 
@@ -93,10 +98,10 @@
           1. Zero-Server Storage &amp; 100% Client-Side Execution
         </h2>
         <p>
-          <strong class="text-[#1f1f1f] dark:text-[#e3e3e3]">OmniKit</strong> is engineered by <strong class="text-[#1f1f1f] dark:text-[#e3e3e3]">Artheid Studio</strong> as a strictly client-side utility suite. Every operation—including QR code generation and scanning, OCR text extraction, voice dictation, EXIF metadata inspection and wiping, and currency calculation—executes inside your local browser runtime.
+          <strong class="text-[#1f1f1f] dark:text-[#e3e3e3]">Kytix</strong> is engineered by <strong class="text-[#1f1f1f] dark:text-[#e3e3e3]">Artheid Studio</strong> as a strictly client-side utility suite. Every operation—including QR code generation and scanning, OCR text extraction, voice dictation, EXIF metadata inspection and wiping, currency calculation, image compression/resizing, and password/hash generation—executes inside your local browser runtime.
         </p>
         <p>
-          We do not upload, transmit, record, log, or store any images, documents, microphone audio, camera frames, or text inputs on any backend server. When you close or refresh your browser tab, transient workspace data is cleared automatically from memory.
+          We do not upload, transmit, record, log, or store any images, passwords, hash inputs, documents, microphone audio, camera frames, or text inputs on any backend server. When you close or refresh your browser tab, transient workspace data is cleared automatically from memory.
         </p>
       </section>
 
@@ -105,7 +110,7 @@
           2. Local Preferences
         </h2>
         <p>
-          OmniKit stores only your chosen interface theme (<code class="rounded bg-[#f8fafd] px-1.5 py-0.5 font-mono text-xs text-[#1f1f1f] dark:bg-[#131314] dark:text-[#e3e3e3]">omnikit-theme</code>) in browser <code class="rounded bg-[#f8fafd] px-1.5 py-0.5 font-mono text-xs text-[#1f1f1f] dark:bg-[#131314] dark:text-[#e3e3e3]">localStorage</code> so your light or dark preference persists locally between visits.
+          Kytix stores only your chosen interface theme (<code class="rounded bg-[#f8fafd] px-1.5 py-0.5 font-mono text-xs text-[#1f1f1f] dark:bg-[#131314] dark:text-[#e3e3e3]">kytix-theme</code>) in browser <code class="rounded bg-[#f8fafd] px-1.5 py-0.5 font-mono text-xs text-[#1f1f1f] dark:bg-[#131314] dark:text-[#e3e3e3]">localStorage</code> so your light or dark preference persists locally between visits.
         </p>
       </section>
 
@@ -123,10 +128,10 @@
           4. Advertising &amp; Cookies (Google AdSense Compliance)
         </h2>
         <p>
-          To keep OmniKit free for users worldwide, supported deployments may include advertising provided by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this site or other websites on the internet.
+          To keep Kytix free for users worldwide, supported deployments may include advertising provided by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this site or other websites on the internet.
         </p>
         <p>
-          Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to OmniKit and/or other sites. Users may opt out of personalized advertising by visiting Google Ads Settings (<code class="rounded bg-[#f8fafd] px-1.5 py-0.5 font-mono text-xs text-[#1f1f1f] dark:bg-[#131314] dark:text-[#e3e3e3]">https://adssettings.google.com</code>) or <code class="rounded bg-[#f8fafd] px-1.5 py-0.5 font-mono text-xs text-[#1f1f1f] dark:bg-[#131314] dark:text-[#e3e3e3]">www.aboutads.info</code>.
+          Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to Kytix and/or other sites. Users may opt out of personalized advertising by visiting Google Ads Settings (<code class="rounded bg-[#f8fafd] px-1.5 py-0.5 font-mono text-xs text-[#1f1f1f] dark:bg-[#131314] dark:text-[#e3e3e3]">https://adssettings.google.com</code>) or <code class="rounded bg-[#f8fafd] px-1.5 py-0.5 font-mono text-xs text-[#1f1f1f] dark:bg-[#131314] dark:text-[#e3e3e3]">www.aboutads.info</code>.
         </p>
       </section>
 
@@ -135,7 +140,7 @@
           5. Camera &amp; Microphone Permissions
         </h2>
         <p>
-          Camera access (QR Scanner) and microphone access (Voice Typing) are only requested when you explicitly click to start scanning or recording. Permissions are governed by your browser and can be revoked at any time.
+          Camera access (QR Scanner) and microphone access (Voice Suite) are only requested when you explicitly click to start scanning or recording. Permissions are governed by your browser and can be revoked at any time.
         </p>
       </section>
 
@@ -155,7 +160,7 @@
 
   <footer class="mt-12 border-t border-[#e0e3e7] bg-white dark:border-[#333537] dark:bg-[#1e1f20]">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[#444746] sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-[#c4c7c5]">
-      <p>&copy; <span id="year-span"></span> Artheid Studio · OmniKit</p>
+      <p>&copy; <span id="year-span"></span> Artheid Studio · Kytix</p>
       <div class="flex flex-wrap items-center gap-5">
         <a href="./about.html" class="transition-colors hover:text-[#0b57d0] dark:hover:text-[#a8c7fa]">About</a>
         <a href="./privacy.html" class="font-semibold text-[#0b57d0] dark:text-[#a8c7fa]">Privacy</a>
@@ -180,9 +185,9 @@
       }
       syncThemeIcon();
       themeBtn.addEventListener('click', function () {
-        var isDark = window.OmniKitUI.toggleTheme();
+        var isDark = window.KytixUI.toggleTheme();
         syncThemeIcon();
-        window.OmniKitUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+        window.KytixUI.showToast(isDark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
       });
     })();
   </script>
